@@ -39,6 +39,14 @@ const nextConfig = {
   webpack: (config, { isServer }) => {
     config.module.exprContextCritical = false;
 
+    // Suppress non-fatal Webpack circular chunk notices from @jsquash/avif worker threads
+    config.ignoreWarnings = [
+      ...(config.ignoreWarnings || []),
+      { message: /Circular dependency between chunks with runtime/ },
+      { module: /_node_modules_jsquash_avif/ },
+      { module: /@jsquash\/avif/ },
+    ];
+
     if (isServer) {
       config.externals = [...(config.externals || []), "@jsquash/avif"];
     }
