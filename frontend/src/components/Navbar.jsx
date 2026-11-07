@@ -314,11 +314,10 @@ export default function Navbar() {
             {/* Mobile Menu Toggle */}
             <button
               type="button"
-              onClick={(e) => {
-                e.preventDefault();
+              onClick={() => {
                 setMobileOpen((prev) => !prev);
               }}
-              className="flex lg:hidden w-10 h-10 rounded-lg bg-white/7 border border-white/10 items-center justify-center cursor-pointer text-white z-[1001]"
+              className="flex lg:hidden w-10 h-10 rounded-lg bg-white/10 border border-white/15 items-center justify-center cursor-pointer text-white z-[1001] active:scale-95 transition-all"
               aria-label="Toggle mobile navigation menu"
               aria-expanded={mobileOpen}
             >
@@ -332,16 +331,23 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 bg-black/60 z-[998] backdrop-blur-[4px]"
+          className="fixed inset-0 bg-black/60 z-[9998] backdrop-blur-[4px]"
+          style={{ zIndex: 9998 }}
         />
       )}
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed top-0 right-0 bottom-0 w-[300px] bg-[#13131f]/98 backdrop-blur-[20px] border-l border-indigo-500/20 z-[999] overflow-y-auto p-6 pt-20 transition-all duration-350 ease-[cubic-bezier(0.4,0,0.2,1)] ${mobileOpen
-            ? "translate-x-0 opacity-100 visible pointer-events-auto"
-            : "translate-x-full opacity-0 invisible pointer-events-none"
-          }`}
+        className={`fixed top-0 right-0 bottom-0 w-[300px] bg-[#13131f] border-l border-indigo-500/20 z-[9999] overflow-y-auto p-6 pt-20 transition-transform duration-300 ease-in-out ${
+          mobileOpen
+            ? "translate-x-0"
+            : "translate-x-full"
+        }`}
+        style={{
+          transform: mobileOpen ? "translateX(0)" : "translateX(100%)",
+          transition: "transform 0.3s ease",
+          zIndex: 9999,
+        }}
       >
         <nav className="flex flex-col gap-1">
           {navLinks.map((link) => (
