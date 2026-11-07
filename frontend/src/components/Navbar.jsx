@@ -132,9 +132,20 @@ export default function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const desktopDropdownRef = useRef(null);
   const hoverTimeoutRef = useRef(null);
+  const openTimeRef = useRef(0);
   const pathname = usePathname();
   const { user, logout } = useAuth();
   const isAuthRoute = authRoutes.has(pathname);
+
+  const toggleMobileMenu = (e) => {
+    if (e) {
+      e.stopPropagation?.();
+    }
+    const now = Date.now();
+    if (now - openTimeRef.current < 300) return;
+    openTimeRef.current = now;
+    setMobileOpen((prev) => !prev);
+  };
 
   const handleMouseEnter = () => {
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
@@ -350,11 +361,12 @@ export default function Navbar() {
             {/* Mobile Menu Toggle */}
             <button
               type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setMobileOpen((prev) => !prev);
+              onClick={toggleMobileMenu}
+              onTouchEnd={(e) => {
+                e.preventDefault();
+                toggleMobileMenu(e);
               }}
-              className="flex lg:hidden w-11 h-11 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 border border-white/20 items-center justify-center cursor-pointer text-white transition-all shadow-sm"
+              className="flex lg:hidden w-11 h-11 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 border border-white/20 items-center justify-center cursor-pointer text-white transition-all shadow-sm select-none"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
             >
@@ -369,6 +381,13 @@ export default function Navbar() {
         <div
           onClick={(e) => {
             e.stopPropagation();
+            if (Date.now() - openTimeRef.current < 400) return;
+            setMobileOpen(false);
+          }}
+          onTouchEnd={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (Date.now() - openTimeRef.current < 400) return;
             setMobileOpen(false);
           }}
           className="fixed inset-0 bg-black/75 backdrop-blur-[4px] transition-opacity duration-300"
@@ -402,7 +421,12 @@ export default function Navbar() {
               e.stopPropagation();
               setMobileOpen(false);
             }}
-            className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 flex items-center justify-center text-white cursor-pointer border border-white/15 transition-all"
+            onTouchEnd={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setMobileOpen(false);
+            }}
+            className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 flex items-center justify-center text-white cursor-pointer border border-white/15 transition-all select-none"
             aria-label="Close menu"
           >
             <X size={22} />
