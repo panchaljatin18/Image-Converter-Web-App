@@ -16,6 +16,7 @@ import {
   Crop,
   RefreshCw,
   FileText,
+  Sparkles,
 } from "lucide-react";
 import Container from "./Container";
 import Button from "./Button";
@@ -34,6 +35,41 @@ const tools = [
     href: "/tools/png-to-jpg",
     icon: <RefreshCw size={16} />,
     color: "#06b6d4",
+  },
+  {
+    name: "PNG to WebP",
+    desc: "Shrink PNG images up to 80%",
+    href: "/tools/png-to-webp",
+    icon: <Zap size={16} />,
+    color: "#3b82f6",
+  },
+  {
+    name: "JPG to WebP",
+    desc: "Convert JPG to fast WebP format",
+    href: "/tools/jpg-to-webp",
+    icon: <Zap size={16} />,
+    color: "#06b6d4",
+  },
+  {
+    name: "WebP to JPG",
+    desc: "Convert WebP web images to JPG",
+    href: "/tools/webp-to-jpg",
+    icon: <RefreshCw size={16} />,
+    color: "#ea580c",
+  },
+  {
+    name: "HEIC to JPG",
+    desc: "Convert Apple iPhone HEIC to JPG",
+    href: "/tools/heic-to-jpg",
+    icon: <FileImage size={16} />,
+    color: "#06b6d4",
+  },
+  {
+    name: "PNG to AVIF",
+    desc: "Convert to next-gen AVIF format",
+    href: "/tools/png-to-avif",
+    icon: <Sparkles size={16} />,
+    color: "#8b5cf6",
   },
   {
     name: "WebP Converter",
@@ -220,15 +256,15 @@ export default function Navbar() {
 
                   {/* Dropdown */}
                   <div
-                    className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[540px] z-[9999] transition-all duration-200 origin-top ${
+                    className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[580px] xl:w-[620px] z-[9999] transition-all duration-200 origin-top ${
                       dropdownOpen
                         ? "opacity-100 visible translate-y-0 scale-100 pointer-events-auto"
                         : "opacity-0 invisible translate-y-2 scale-95 pointer-events-none"
                     }`}
                   >
-                    <div className="bg-[#121220] border border-indigo-500/30 rounded-2xl p-3.5 shadow-[0_24px_60px_rgba(0,0,0,0.95),0_0_0_1px_rgba(99,102,241,0.2)]">
+                    <div className="bg-[#121220] border border-indigo-500/30 rounded-2xl p-3.5 shadow-[0_24px_60px_rgba(0,0,0,0.95),0_0_0_1px_rgba(99,102,241,0.2)] max-h-[75vh] overflow-y-auto">
                       <div className="flex items-center justify-between px-2 pb-2.5 mb-2 border-b border-white/6 text-[0.7rem] text-[#94a3b8] font-bold tracking-wider uppercase">
-                        <span>Online Image Tools</span>
+                        <span>Online Image Tools (13)</span>
                         <Link
                           href="/tools"
                           onClick={() => setDropdownOpen(false)}
@@ -315,14 +351,14 @@ export default function Navbar() {
             <button
               type="button"
               onClick={(e) => {
-                e.preventDefault();
+                e.stopPropagation();
                 setMobileOpen((prev) => !prev);
               }}
-              className="flex lg:hidden w-10 h-10 rounded-lg bg-white/7 border border-white/10 items-center justify-center cursor-pointer text-white z-[1001]"
-              aria-label="Toggle mobile navigation menu"
+              className="flex lg:hidden w-11 h-11 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 border border-white/20 items-center justify-center cursor-pointer text-white transition-all shadow-sm"
+              aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </Container>
@@ -331,31 +367,62 @@ export default function Navbar() {
       {/* Mobile Overlay */}
       {mobileOpen && (
         <div
-          onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 bg-black/60 z-[998] backdrop-blur-[4px]"
+          onClick={(e) => {
+            e.stopPropagation();
+            setMobileOpen(false);
+          }}
+          className="fixed inset-0 bg-black/75 backdrop-blur-[4px] transition-opacity duration-300"
+          style={{ position: "fixed", inset: 0, zIndex: 99998 }}
+          aria-hidden="true"
         />
       )}
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed top-0 right-0 bottom-0 w-[300px] bg-[#13131f]/98 backdrop-blur-[20px] border-l border-indigo-500/20 z-[999] overflow-y-auto p-6 pt-20 transition-all duration-350 ease-[cubic-bezier(0.4,0,0.2,1)] ${mobileOpen
-            ? "translate-x-0 opacity-100 visible pointer-events-auto"
-            : "translate-x-full opacity-0 invisible pointer-events-none"
-          }`}
+        className="fixed top-0 right-0 bottom-0 w-[310px] max-w-[85vw] bg-[#121220] border-l border-indigo-500/30 shadow-[-12px_0_40px_rgba(0,0,0,0.85)] overflow-y-auto p-5 flex flex-col"
+        style={{
+          position: "fixed",
+          top: 0,
+          right: 0,
+          bottom: 0,
+          width: "min(320px, 85vw)",
+          zIndex: 99999,
+          transform: mobileOpen ? "translateX(0)" : "translateX(100%)",
+          visibility: mobileOpen ? "visible" : "hidden",
+          pointerEvents: mobileOpen ? "auto" : "none",
+          transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s ease",
+        }}
       >
-        <nav className="flex flex-col gap-1">
+        {/* Drawer Header with Title and Close X */}
+        <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10 shrink-0">
+          <span className="font-['Outfit'] font-bold text-lg text-white">Navigation</span>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setMobileOpen(false);
+            }}
+            className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 flex items-center justify-center text-white cursor-pointer border border-white/15 transition-all"
+            aria-label="Close menu"
+          >
+            <X size={22} />
+          </button>
+        </div>
+
+        <nav className="flex flex-col gap-1 flex-1">
           {navLinks.map((link) => (
             <div key={link.name}>
               {link.hasDropdown ? (
                 <button
                   type="button"
                   onClick={() => setMobileToolsOpen((prev) => !prev)}
-                  className={`w-full flex items-center justify-between py-3 px-4 rounded-lg bg-transparent border-none font-semibold text-[1rem] transition-all duration-200 border-l-[3px] cursor-pointer text-left ${pathname.startsWith("/tools")
+                  className={`w-full flex items-center justify-between py-3 px-4 rounded-lg bg-transparent border-none font-semibold text-[1rem] transition-all duration-200 border-l-[3px] cursor-pointer text-left ${
+                    pathname.startsWith("/tools")
                       ? "text-white bg-indigo-500/15 border-[#6366f1]"
                       : "text-[#94a3b8] border-transparent"
-                    }`}
+                  }`}
                 >
-                  <span>{link.name}</span>
+                  <span>{link.name} (13)</span>
                   <ChevronDown
                     size={16}
                     className={`transition-transform duration-200 text-[#94a3b8] ${mobileToolsOpen ? "rotate-180" : ""}`}
@@ -365,28 +432,30 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`block py-3 px-4 rounded-lg no-underline font-semibold text-[1rem] transition-all duration-200 border-l-[3px] ${pathname === link.href
+                  className={`block py-3 px-4 rounded-lg no-underline font-semibold text-[1rem] transition-all duration-200 border-l-[3px] ${
+                    pathname === link.href
                       ? "text-white bg-indigo-500/15 border-[#6366f1]"
                       : "text-[#94a3b8] border-transparent"
-                    }`}
+                  }`}
                 >
                   {link.name}
                 </Link>
               )}
               {link.hasDropdown && (
                 <div
-                  className={`pl-4 mt-1 flex flex-col gap-0.5 overflow-hidden transition-all duration-300 ease-in-out ${mobileToolsOpen ? "max-h-[400px] opacity-100 py-1" : "max-h-0 opacity-0 pointer-events-none"
-                    }`}
+                  className={`pl-3 mt-1 flex flex-col gap-0.5 overflow-hidden transition-all duration-300 ease-in-out ${
+                    mobileToolsOpen ? "max-h-[500px] overflow-y-auto pr-1 opacity-100 py-1" : "max-h-0 opacity-0 pointer-events-none"
+                  }`}
                 >
                   {tools.map((tool) => (
                     <Link
                       key={tool.href}
                       href={tool.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-2 p-2 rounded-lg no-underline text-[#64748b] text-[0.85rem] transition-all duration-200 hover:text-white"
+                      className="flex items-center gap-2.5 p-2 rounded-lg no-underline text-[#94a3b8] hover:text-white hover:bg-white/5 text-[0.85rem] transition-all duration-150"
                     >
-                      <span style={{ color: tool.color }}>{tool.icon}</span>
-                      {tool.name}
+                      <span style={{ color: tool.color }} className="shrink-0">{tool.icon}</span>
+                      <span className="truncate">{tool.name}</span>
                     </Link>
                   ))}
                 </div>
@@ -394,25 +463,26 @@ export default function Navbar() {
             </div>
           ))}
 
-
           <div className="mt-6 flex flex-col gap-2.5">
-            <Link href="/tools" className="no-underline">
+            <Link href="/tools" onClick={() => setMobileOpen(false)} className="no-underline">
               <Button variant="primary" className="w-full justify-center">
                 <Zap size={16} />
                 All Tools
               </Button>
             </Link>
 
-
             {user ? (
               <button
-                onClick={logout}
+                onClick={() => {
+                  logout();
+                  setMobileOpen(false);
+                }}
                 className="w-full justify-center inline-flex items-center gap-2 font-semibold transition-all duration-250 cursor-pointer text-white border border-red-500/30 bg-red-500/10 py-3 px-6 rounded-xl text-[0.875rem] text-center"
               >
                 Sign Out
               </button>
             ) : (
-              <Link href="/login" className="no-underline">
+              <Link href="/login" onClick={() => setMobileOpen(false)} className="no-underline">
                 <button
                   className="w-full justify-center inline-flex items-center gap-2 font-semibold transition-all duration-250 cursor-pointer text-white border border-white/15 bg-white/5 py-3 px-6 rounded-xl text-[0.875rem] text-center"
                 >

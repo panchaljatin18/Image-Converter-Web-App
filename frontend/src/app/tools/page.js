@@ -6,14 +6,17 @@ const MegaMenu = dynamic(() => import("@/components/MegaMenu"));
 
 export const metadata = constructMetadata({
   title: "All Free Image Tools & Online Converters | ConvertGalaxy",
-  description: "Browse all Conveter Tools and PDF Tools – format converters, batch compressor, resizer, cropper & PDF tools. 100% private, browser-based, no signup required.",
+  description: "Browse all free online image converters, compressors, resizers, croppers, and PDF tools. Convert JPG, PNG, WebP, HEIC & AVIF with 100% private browser processing.",
   canonicalPath: "/tools",
   keywords: [
     "all image tools",
-    "free image tools online",
+    "free image converter",
     "online image converters",
     "free image utilities",
-    "batch image tools",
+    "batch image compressor",
+    "jpg to png converter",
+    "png to webp converter",
+    "heic to jpg converter",
   ],
 });
 

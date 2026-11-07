@@ -11,24 +11,29 @@ const CropImageTool = dynamic(() => import("@/components/tools/CropImageTool"), 
 });
 
 export const metadata = constructMetadata({
-  title: "Image Cropper Tool – Convert Galaxy Tool",
-  description: "Crop images online for free with exact aspect ratio presets for Instagram, LinkedIn banners, and passport photos. Visual rule-of-thirds grid with instant download.",
+  title: "Image Cropper – Free Online Image Crop Tool (Preset Ratios) | ConvertGalaxy",
+  description: "Crop images online for free with exact aspect ratio presets for Instagram, YouTube, LinkedIn, and passport photos. Interactive rule-of-thirds grid with 100% private browser processing.",
   canonicalPath: "/tools/crop-image",
   ogImage: "https://www.convertgalaxy.com/crop-image.webp",
   keywords: [
-    "crop image for free",
-    "crop image online",
+    "crop image",
+    "image cropper",
+    "crop image online free",
+    "crop photo online",
+    "online photo cropper",
     "free image cropper",
+    "free image converter",
   ]
 });
 
 const relatedTools = [
-  { name: "HEIC to JPG", href: "/tools/heic-to-jpg", icon: "📱" },
   { name: "Image Resizer", href: "/tools/image-resizer", icon: "📐" },
   { name: "Image Compressor", href: "/tools/image-compressor", icon: "🗜️" },
+  { name: "HEIC to JPG", href: "/tools/heic-to-jpg", icon: "📱" },
   { name: "JPG to PNG", href: "/tools/jpg-to-png", icon: "🔄" },
   { name: "PNG to JPG", href: "/tools/png-to-jpg", icon: "🖼️" },
-  { name: "WebP Converter", href: "/tools/webp-converter", icon: "⚡" },
+  { name: "JPG to WebP", href: "/tools/jpg-to-webp", icon: "🚀" },
+  { name: "PNG to WebP", href: "/tools/png-to-webp", icon: "⚡" },
   { name: "WebP to JPG", href: "/tools/webp-to-jpg", icon: "📸" },
   { name: "Image to PDF", href: "/tools/image-to-pdf", icon: "📄" },
   { name: "PDF to Image", href: "/tools/pdf-to-image", icon: "📑" },
@@ -37,7 +42,7 @@ const relatedTools = [
 export default function CropImagePage() {
   return (
     <ToolPageLayout
-      title="Image Cropper Tool – Convert Galaxy Tool"
+      title="Image Cropper – Free Online Image Crop Tool (Preset Ratios)"
       description="Drag to crop images with precise aspect ratio presets (1:1 square, 16:9 banner, passport). Preview with a rule-of-thirds grid overlay and download instantly."
       uiDescription={
         <span>

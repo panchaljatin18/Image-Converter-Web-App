@@ -7,6 +7,9 @@ const SectionSkeleton = () => (
   <div className="w-full min-h-[280px] bg-white/[0.01] my-6 rounded-2xl animate-pulse border border-white/5" />
 );
 
+const ToolsGrid = dynamic(() => import("@/sections/HomePage/ToolsGrid"), {
+  loading: () => <SectionSkeleton />,
+});
 const Features = dynamic(() => import("@/sections/HomePage/Features"), {
   loading: () => <SectionSkeleton />,
 });
@@ -58,16 +61,17 @@ export default function HomePage() {
     <>
       <SEO type="homepage" />
       <Hero />
-      <div>
+      <ToolsGrid />
+      <div className="cv-auto-section">
         <Features />
       </div>
-      <div>
+      <div className="cv-auto-section">
         <HowItWorks />
       </div>
-      <div>
+      <div className="cv-auto-section">
         <FaqPreview />
       </div>
-      <div>
+      <div className="cv-auto-section">
         <CtaBanner />
       </div>
     </>

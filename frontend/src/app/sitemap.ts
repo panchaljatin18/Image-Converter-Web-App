@@ -75,7 +75,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Tool pages (12 total image processing tools)
+  // Tool pages (13 total image processing tools)
   const toolSlugs = [
     "crop-image",
     "heic-to-jpg",
@@ -83,6 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "image-resizer",
     "image-to-pdf",
     "jpg-to-png",
+    "jpg-to-webp",
     "pdf-to-image",
     "png-to-avif",
     "png-to-jpg",

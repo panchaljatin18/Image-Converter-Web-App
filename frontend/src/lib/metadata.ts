@@ -25,6 +25,9 @@ export const GLOBAL_SEO_DEFAULTS = {
   robots: {
     index: true,
     follow: true,
+    "max-video-preview": -1,
+    "max-image-preview": "large" as const,
+    "max-snippet": -1,
     googleBot: {
       index: true,
       follow: true,
@@ -63,9 +66,6 @@ export const GLOBAL_SEO_DEFAULTS = {
     google: "s0ab_86u6FyoQmZRSv69y4Ji4Q5IuJqM8lds-lyZ5HM",
   },
   other: {
-    "apple-mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-status-bar-style": "default",
-    "apple-mobile-web-app-title": "ConvertGalaxy",
     "ai-agent": "index, follow",
     "gptbot": "index, follow",
     "claudebot": "index, follow",

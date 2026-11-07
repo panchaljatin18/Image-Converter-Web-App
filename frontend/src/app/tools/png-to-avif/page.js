@@ -11,14 +11,14 @@ const PngToAvifTool = dynamic(() => import("@/components/tools/PngToAvifTool"), 
   ),
 });
 
-const TOOL_TITLE = "PNG to AVIF Converter – Free Online Tool";
+const TOOL_TITLE = "PNG to AVIF Converter – Next-Gen AVIF Compression Free";
 const TOOL_DESCRIPTION =
   "Convert PNG images to AVIF, the next-generation format that's up to 50% smaller than WebP and 90% smaller than PNG — with no visible quality loss. Processed 100% privately in your browser, no upload required.";
 
 const baseMetadata = constructMetadata({
-  title: "PNG to AVIF Converter | Convert Galaxy",
+  title: "PNG to AVIF Converter – Next-Gen AVIF Compression Free | ConvertGalaxy",
   description:
-    "Convert PNG to AVIF online free. Shrink images up to 50% smaller with next-gen compression, zero quality loss. 100% private, browser-based, no upload.",
+    "Convert PNG to AVIF online for free. Next-generation AV1 compression creates images up to 50% smaller than WebP and 90% smaller than PNG with 100% private browser processing.",
   canonicalPath: "/tools/png-to-avif",
   ogImage: "https://www.convertgalaxy.com/png-to-avif.webp",
   keywords: [
@@ -27,6 +27,7 @@ const baseMetadata = constructMetadata({
     "convert png to avif",
     "avif converter online free",
     "png to avif online",
+    "free image converter",
   ],
 });
 

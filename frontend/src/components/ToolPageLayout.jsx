@@ -68,6 +68,23 @@ export default async function ToolPageLayout({
         />
  
         <Container className="relative z-[1]">
+          {/* Breadcrumb Navigation */}
+          <nav aria-label="Breadcrumb" className="mb-4">
+            <ol className="flex items-center gap-2 text-[0.8rem] text-[#94a3b8] list-none p-0 m-0 flex-wrap">
+              <li>
+                <Link href="/" className="hover:text-white transition-colors no-underline text-[#94a3b8]">Home</Link>
+              </li>
+              <li className="text-white/30">/</li>
+              <li>
+                <Link href="/tools" className="hover:text-white transition-colors no-underline text-[#94a3b8]">Tools</Link>
+              </li>
+              <li className="text-white/30">/</li>
+              <li className="text-white font-medium truncate max-w-[150px] sm:max-w-[280px]" aria-current="page">
+                {title.split("–")[0].trim()}
+              </li>
+            </ol>
+          </nav>
+
           {/* Back Link */}
           <Link
             href="/tools"
@@ -122,7 +139,7 @@ export default async function ToolPageLayout({
 
       {/* Rich Educational Content */}
       {(richContent || toolKey) && (
-        <div className="border-t border-white/8 bg-[#0f0f1a] py-16 md:py-24">
+        <div className="border-t border-white/8 bg-[#0f0f1a] py-16 md:py-24 cv-auto-section">
           <Container className="flex flex-col gap-16">
             
             {/* Premium Discover Featured Image in Post Guide */}
@@ -144,7 +161,7 @@ export default async function ToolPageLayout({
             )}
 
             {/* About Q&A Section */}
-            {richContent.about && richContent.about.length > 0 && (
+            {richContent?.about && richContent.about.length > 0 && (
               <div className="max-w-[800px] mx-auto w-full">
                 <h2 className="font-['Outfit'] font-extrabold text-2xl md:text-3xl text-[#f8fafc] tracking-tight mb-8 text-center">
                   About {title.split("–")[0].trim()}
@@ -169,7 +186,7 @@ export default async function ToolPageLayout({
             )}
 
             {/* Step by Step Guide */}
-            {richContent.howToUseSteps && (
+            {richContent?.howToUseSteps && (
               <div>
                 <h2 className="font-['Outfit'] font-extrabold text-2xl md:text-3xl text-[#f8fafc] tracking-tight mb-8 text-center">
                   How to Use {title}
@@ -193,7 +210,7 @@ export default async function ToolPageLayout({
             )}
 
             {/* Benefits Grid */}
-            {richContent.benefits && (
+            {richContent?.benefits && (
               <div className={`grid grid-cols-1 ${richContent.benefits.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"} gap-6`}>
                 {richContent.benefits.map((benefit, idx) => {
                   const Icon = ICON_MAP[benefit.icon] || Shield;
@@ -225,7 +242,7 @@ export default async function ToolPageLayout({
             )}
 
             {/* Technical Comparison Table */}
-            {richContent.comparisonTable && (
+            {richContent?.comparisonTable && (
               <div className="max-w-[800px] mx-auto w-full">
                 <h2 className="font-['Outfit'] font-extrabold text-xl md:text-2xl text-[#f8fafc] mb-6 text-center">
                   {richContent.comparisonTable.title}
@@ -258,7 +275,7 @@ export default async function ToolPageLayout({
             )}
 
             {/* Technical details description */}
-            {richContent.technicalDescription && (
+            {richContent?.technicalDescription && (
               <div className="max-w-[800px] mx-auto w-full p-6 md:p-8 bg-[#1a1a2e]/50 border border-white/6 rounded-2xl">
                 <h2 className="font-['Outfit'] font-bold text-[1.2rem] text-[#f8fafc] mb-4">
                   Technical Specifications & Insights
@@ -286,7 +303,7 @@ export default async function ToolPageLayout({
 
       {/* Related Guides Section */}
       {relatedPosts && relatedPosts.length > 0 && (
-        <div className="bg-[#0f0f1a] border-t border-white/8 py-12">
+        <div className="bg-[#0f0f1a] border-t border-white/8 py-12 cv-auto-section">
           <Container>
             <h2 className="font-['Outfit'] font-bold text-xl text-[#f8fafc] mb-6">
               Related Guides & Tips

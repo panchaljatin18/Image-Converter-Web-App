@@ -82,8 +82,11 @@ export default function AdSenseUnit({
   return (
     <div
       ref={containerRef}
-      className={`adsense-ad-container my-8 min-h-[90px] w-full flex justify-center items-center overflow-hidden transition-all duration-300 ${className}`}
+      className={`adsense-ad-container my-8 min-h-[90px] w-full flex flex-col justify-center items-center overflow-hidden transition-all duration-300 ${className}`}
     >
+      <span className="text-[10px] tracking-wider uppercase text-slate-500 font-semibold mb-1.5 select-none">
+        Advertisement
+      </span>
       <ins
         className="adsbygoogle"
         style={style}

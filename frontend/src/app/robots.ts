@@ -6,22 +6,26 @@ import { MetadataRoute } from "next";
  */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: [
-        "/",
-      ],
-      disallow: [
-        "/api/",
-        "/dashboard/",
-        "/login/",
-        "/forgot-password/",
-        "/reset-password/",
-        "/admin/",
-        "/auth/",
-        "/private/",
-      ],
-    },
+    rules: [
+      {
+        userAgent: "*",
+        allow: ["/"],
+        disallow: [
+          "/api/",
+          "/dashboard/",
+          "/login/",
+          "/forgot-password/",
+          "/reset-password/",
+          "/admin/",
+          "/auth/",
+          "/private/",
+        ],
+      },
+      {
+        userAgent: "Mediapartners-Google",
+        allow: ["/"],
+      },
+    ],
     sitemap: [
       "https://www.convertgalaxy.com/sitemap.xml",
       "https://www.convertgalaxy.com/sitemap-images.xml",

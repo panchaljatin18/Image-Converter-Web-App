@@ -81,11 +81,18 @@ const GitHubIcon = ({ size = 16, className }) => (
 
 const footerTools = [
   { name: "JPG to PNG", href: "/tools/jpg-to-png" },
+  { name: "PNG to JPG", href: "/tools/png-to-jpg" },
   { name: "PNG to WebP", href: "/tools/png-to-webp" },
+  { name: "JPG to WebP", href: "/tools/jpg-to-webp" },
   { name: "WebP to JPG", href: "/tools/webp-to-jpg" },
+  { name: "HEIC to JPG", href: "/tools/heic-to-jpg" },
+  { name: "PNG to AVIF", href: "/tools/png-to-avif" },
   { name: "Image Compressor", href: "/tools/image-compressor" },
-  { name: "Crop Image", href: "/tools/crop-image" },
+  { name: "Image Resizer", href: "/tools/image-resizer" },
   { name: "Image to PDF", href: "/tools/image-to-pdf" },
+  { name: "PDF to Image", href: "/tools/pdf-to-image" },
+  { name: "WebP Converter", href: "/tools/webp-converter" },
+  { name: "Crop Image", href: "/tools/crop-image" },
 ];
 
 const footerCompany = [

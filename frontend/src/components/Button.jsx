@@ -2,7 +2,7 @@ import React from "react";
 
 export default function Button({
   children,
-  variant = "primary", // primary, secondary, ghost
+  variant = "primary", // primary, secondary, outline, ghost
   size = "md", // sm, md, lg
   icon = false,
   className = "",
@@ -17,6 +17,8 @@ export default function Button({
       "bg-gradient-to-r from-[#6366f1] to-[#06b6d4] text-white border-none shadow-[0_4px_15px_rgba(99,102,241,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(99,102,241,0.5)]",
     secondary:
       "bg-transparent text-[#f8fafc] border border-indigo-500/20 backdrop-blur-[10px] hover:bg-indigo-500/10 hover:border-[#6366f1] hover:-translate-y-0.5",
+    outline:
+      "bg-transparent text-[#f8fafc] border border-white/15 hover:border-indigo-500/40 hover:bg-white/5 hover:-translate-y-0.5",
     ghost:
       "bg-transparent text-[#cbd5e1] border-none hover:bg-white/5 hover:text-[#f8fafc]",
   };

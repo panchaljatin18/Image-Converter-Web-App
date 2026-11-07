@@ -481,6 +481,40 @@ export async function getBlogPosts(includeDrafts = false) {
     console.error("Error loading blog posts from DB:", e);
   }
 
+  // Resilient fallback to local markdown files if DB is empty or offline
+  if (posts.length === 0 && fs.existsSync(BLOG_DIR)) {
+    try {
+      const files = fs.readdirSync(BLOG_DIR);
+      for (const file of files) {
+        if (!file.endsWith(".md")) continue;
+        const filePath = path.join(BLOG_DIR, file);
+        const fileContent = fs.readFileSync(filePath, "utf-8");
+        const { frontmatter, content } = parseMarkdownFile(fileContent);
+        if (!includeDrafts && frontmatter.status === "Draft") continue;
+        posts.push({
+          slug: file.replace(".md", ""),
+          frontmatter: {
+            title: frontmatter.title || "Untitled Post",
+            description: frontmatter.description || "",
+            date: frontmatter.date || new Date().toISOString().split("T")[0],
+            focusKeyword: frontmatter.focusKeyword || "",
+            relatedToolSlug: frontmatter.relatedToolSlug || "",
+            image: frontmatter.image || "",
+            imageAlt: frontmatter.imageAlt || "",
+            imageTitle: frontmatter.imageTitle || "",
+            author: frontmatter.author || "Convert Galaxy Team",
+            status: frontmatter.status || "Published",
+          },
+          content,
+          htmlContent: markdownToHtml(content),
+          content_blocks: null,
+        });
+      }
+    } catch (err) {
+      console.error("Markdown fallback error in getBlogPosts:", err);
+    }
+  }
+
   return posts;
 }
 
@@ -528,6 +562,37 @@ export async function getBlogPostBySlug(slug) {
     console.error(`Error loading blog post by slug (${slug}) from DB:`, e);
   }
 
+  // Fallback to local markdown file if not found in DB
+  if (fs.existsSync(BLOG_DIR)) {
+    try {
+      const filePath = path.join(BLOG_DIR, `${slug}.md`);
+      if (fs.existsSync(filePath)) {
+        const fileContent = fs.readFileSync(filePath, "utf-8");
+        const { frontmatter, content } = parseMarkdownFile(fileContent);
+        return {
+          slug,
+          frontmatter: {
+            title: frontmatter.title || "Untitled Post",
+            description: frontmatter.description || "",
+            date: frontmatter.date || new Date().toISOString().split("T")[0],
+            focusKeyword: frontmatter.focusKeyword || "",
+            relatedToolSlug: frontmatter.relatedToolSlug || "",
+            image: frontmatter.image || "",
+            imageAlt: frontmatter.imageAlt || "",
+            imageTitle: frontmatter.imageTitle || "",
+            author: frontmatter.author || "Convert Galaxy Team",
+            status: frontmatter.status || "Published",
+          },
+          content,
+          htmlContent: markdownToHtml(content),
+          content_blocks: null,
+        };
+      }
+    } catch (err) {
+      console.error(`Markdown fallback error for slug (${slug}):`, err);
+    }
+  }
+
   return null;
 }
 
@@ -536,12 +601,13 @@ export async function getBlogPostBySlug(slug) {
  * Fetches blog posts that target a specific tool from MongoDB.
  */
 export async function getRelatedBlogPosts(toolKey) {
+  let posts = [];
   try {
     await dbConnect();
     await seedMarkdownToDB();
 
-    const posts = await BlogPost.find({ status: { $ne: "Draft" }, relatedToolSlug: toolKey }).sort({ date: -1 });
-    return posts.map(post => ({
+    const dbPosts = await BlogPost.find({ status: { $ne: "Draft" }, relatedToolSlug: toolKey }).sort({ date: -1 });
+    posts = dbPosts.map(post => ({
       slug: post.slug,
       frontmatter: {
         title: post.title,
@@ -559,8 +625,19 @@ export async function getRelatedBlogPosts(toolKey) {
     }));
   } catch (e) {
     console.error("Error fetching related posts from DB:", e);
-    return [];
   }
+
+  // Fallback to local markdown files if DB returned no related posts
+  if (posts.length === 0 && fs.existsSync(BLOG_DIR)) {
+    try {
+      const allPosts = await getBlogPosts(false);
+      posts = allPosts.filter(p => p.frontmatter.relatedToolSlug === toolKey);
+    } catch (err) {
+      console.error("Related posts markdown fallback error:", err);
+    }
+  }
+
+  return posts;
 }
 
 import { revalidatePath } from "next/cache";

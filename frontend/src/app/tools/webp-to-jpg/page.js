@@ -11,8 +11,8 @@ const WebPToJpgTool = dynamic(() => import("@/components/tools/WebPToJpgTool"), 
 });
 
 export const metadata = constructMetadata({
-  title: "Convert WebP to JPG – Online Tool for Convert Galaxy",
-  description: "Convert WebP to JPG online for free. Easily transform WebP images downloaded from websites into standard JPG format for Amazon, Photoshop, and CMS platforms.",
+  title: "WebP to JPG Converter – Convert WebP to JPG Online Free | ConvertGalaxy",
+  description: "Convert WebP to JPG online for free. Transform downloaded .webp images into standard JPG format for Photoshop, Amazon, and CMS with 100% private browser processing.",
   canonicalPath: "/tools/webp-to-jpg",
   ogImage: "https://www.convertgalaxy.com/webp-to-jpg.webp",
   keywords: [
@@ -24,6 +24,7 @@ export const metadata = constructMetadata({
     "save webp as jpg",
     "change webp to jpg",
     "webp to jpeg online",
+    "free image converter",
   ]
 });
 

@@ -11,36 +11,39 @@ const ImageToPdfTool = dynamic(() => import("@/components/tools/ImageToPdfTool")
 });
 
 export const metadata = constructMetadata({
-  title: "PDF Converter – Convert Galaxy Official tool",
-  description: "Convert JPG, PNG, and WebP images into a single clean PDF document online for free. Customize page sizes, margins, and orientation privately.",
+  title: "Image to PDF Converter – Convert JPG & PNG to PDF Online Free | ConvertGalaxy",
+  description: "Convert JPG, PNG, and WebP images into a single clean PDF document online for free. Reorder pages, customize margins and orientation with 100% private browser processing.",
   canonicalPath: "/tools/image-to-pdf",
   ogImage: "https://www.convertgalaxy.com/image-to-pdf.webp",
   keywords: [
     "image to pdf",
-    "pdf converter",
-    "convert to pdf",
+    "image to pdf converter",
+    "convert image to pdf",
     "jpg to pdf",
     "png to pdf",
-    "Convert Pdf",
+    "merge images to pdf",
+    "photo to pdf converter free",
+    "free image converter",
   ]
 });
 
 const relatedTools = [
-  { name: "HEIC to JPG", href: "/tools/heic-to-jpg", icon: "📱" },
   { name: "PDF to Image", href: "/tools/pdf-to-image", icon: "📑" },
+  { name: "HEIC to JPG", href: "/tools/heic-to-jpg", icon: "📱" },
   { name: "Image Compressor", href: "/tools/image-compressor", icon: "🗜️" },
   { name: "Image Resizer", href: "/tools/image-resizer", icon: "📐" },
   { name: "Crop Image", href: "/tools/crop-image", icon: "✂️" },
   { name: "JPG to PNG", href: "/tools/jpg-to-png", icon: "🔄" },
   { name: "PNG to JPG", href: "/tools/png-to-jpg", icon: "🖼️" },
-  { name: "WebP Converter", href: "/tools/webp-converter", icon: "⚡" },
+  { name: "JPG to WebP", href: "/tools/jpg-to-webp", icon: "🚀" },
+  { name: "PNG to WebP", href: "/tools/png-to-webp", icon: "⚡" },
   { name: "WebP to JPG", href: "/tools/webp-to-jpg", icon: "📸" },
 ];
 
 export default function ImageToPdfPage() {
   return (
     <ToolPageLayout
-      title="PDF Converter – Convert Galaxy Tool"
+      title="Image to PDF Converter – Convert JPG & PNG to PDF Online Free"
       description="Combine multiple receipt photos, screenshots, and document scans into a single PDF. Customize page size (A4, Letter), margins, orientation, and reorder pages easily with 100% private browser processing."
       icon="📄"
       color="#f97316"

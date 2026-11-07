@@ -11,35 +11,39 @@ const PdfToImageTool = dynamic(() => import("@/components/tools/PdfToImageTool")
 });
 
 export const metadata = constructMetadata({
-  title: "PDF to Image Converter – Convert Galaxy Tool",
-  description: "Convert PDF into JPG or PNG images online for free. Extract pages and vector logos with custom resolution scaling in browser.",
+  title: "PDF to Image Converter – Convert PDF to JPG & PNG Online Free | ConvertGalaxy",
+  description: "Convert PDF pages into high-resolution JPG or PNG images online for free. Extract pages, preserve crisp vector fonts, and download as ZIP with 100% private browser processing.",
   canonicalPath: "/tools/pdf-to-image",
   ogImage: "https://www.convertgalaxy.com/pdf-to-image.webp",
   keywords: [
-    "convert pdf to image",
+    "pdf to image",
+    "pdf to image converter",
     "pdf to jpg",
     "pdf to png",
-    "pdf to jpg converter",
-    "convert to Image format",
+    "convert pdf to jpg online",
+    "convert pdf to image free",
+    "pdf page extractor",
+    "free image converter",
   ]
 });
 
 const relatedTools = [
-  { name: "HEIC to JPG", href: "/tools/heic-to-jpg", icon: "📱" },
   { name: "Image to PDF", href: "/tools/image-to-pdf", icon: "📄" },
+  { name: "JPG to PNG", href: "/tools/jpg-to-png", icon: "🔄" },
+  { name: "PNG to JPG", href: "/tools/png-to-jpg", icon: "🖼️" },
+  { name: "PNG to WebP", href: "/tools/png-to-webp", icon: "⚡" },
+  { name: "JPG to WebP", href: "/tools/jpg-to-webp", icon: "🚀" },
+  { name: "HEIC to JPG", href: "/tools/heic-to-jpg", icon: "📱" },
   { name: "Image Compressor", href: "/tools/image-compressor", icon: "🗜️" },
   { name: "Image Resizer", href: "/tools/image-resizer", icon: "📐" },
   { name: "Crop Image", href: "/tools/crop-image", icon: "✂️" },
-  { name: "JPG to PNG", href: "/tools/jpg-to-png", icon: "🔄" },
-  { name: "PNG to JPG", href: "/tools/png-to-jpg", icon: "🖼️" },
-  { name: "WebP Converter", href: "/tools/webp-converter", icon: "⚡" },
   { name: "WebP to JPG", href: "/tools/webp-to-jpg", icon: "📸" },
 ];
 
 export default function PdfToImagePage() {
   return (
     <ToolPageLayout
-      title="PDF to Image Converter – Free Convert Galaxy Tool"
+      title="PDF to Image Converter – Convert PDF to JPG & PNG Online Free"
       description="Extract every page of a PDF document as high-resolution PNG or JPG images. Control rendering resolution scale for web or print quality output locally in your browser."
       icon="📑"
       color="#ec4899"

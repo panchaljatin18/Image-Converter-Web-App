@@ -11,16 +11,18 @@ const ImageCompressorTool = dynamic(() => import("@/components/tools/ImageCompre
 });
 
 export const metadata = constructMetadata({
-  title: "Image Compressor – Convert Galaxy Official Tool",
-  description: "Compress The Images online for free without losing quality. Reduce file size up to 90% for web performance, Discord emojis, and email attachments.",
+  title: "Image Compressor – Compress JPG, PNG & WebP Online Free | ConvertGalaxy",
+  description: "Compress JPG, PNG, and WebP images online for free without losing quality. Shrink image file size up to 90% for faster page loads, email attachments, and Discord emojis. 100% private.",
   canonicalPath: "/tools/image-compressor",
   ogImage: "https://www.convertgalaxy.com/image-compressor.webp",
   keywords: [
     "image compressor",
     "compress image",
     "compress image online free",
+    "compress jpg online",
     "compress png online free",
-    "compress jpeg online",
+    "reduce image file size",
+    "free image compressor",
   ]
 });
 

@@ -11,17 +11,20 @@ const HeicToJpgTool = dynamic(() => import("@/components/tools/HeicToJpgTool"), 
 })
 
 export const metadata = constructMetadata({
-  title: "HEIC to JPG Converter – Convert Galaxy Tool for Free",
+  title: "HEIC to JPG Converter – Convert iPhone HEIC to JPG Online Free | ConvertGalaxy",
   description:
-    "Convert iPhone HEIC to JPG online for free. Preserve camera EXIF metadata and original resolution with 100% private browser processing without server uploads.",
+    "Convert Apple iPhone HEIC and HEIF photos to universal JPG format online for free. Retain original camera EXIF metadata and resolution with 100% private browser processing.",
   canonicalPath: "/tools/heic-to-jpg",
   ogImage: "https://www.convertgalaxy.com/heic-to-jpg.webp",
   keywords: [
     "heic to jpg",
     "heic to jpg converter",
     "convert heic to jpg",
-    "iphone format to jpg",
+    "iphone photo to jpg",
     "heif to jpg converter",
+    "apple heic converter",
+    "convert heic on windows",
+    "free image converter",
   ],
 })
 

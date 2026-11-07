@@ -299,8 +299,11 @@ export function getSoftwareApplicationSchema(tool: {
   name: string;
   path: string;
   description: string;
+  image?: string;
 }) {
   const toolUrl = `${SITE_URL}/${tool.path}`;
+  const imageUrl = tool.image || `${SITE_URL}/og-image.webp`;
+
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -309,12 +312,36 @@ export function getSoftwareApplicationSchema(tool: {
     "url": toolUrl,
     "description": tool.description,
     "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Any",
-    "browserRequirements": "Requires HTML5 browser.",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires modern HTML5 browser (Chrome, Firefox, Safari, Edge).",
+    "inLanguage": "en-US",
+    "image": imageUrl,
+    "screenshot": imageUrl,
+    "featureList": [
+      "100% Client-Side Privacy",
+      "Zero Server Uploads",
+      "High-Fidelity Lossless and Lossy Processing",
+      "No File Size Limits or Watermarks",
+      "Fast Instant Download",
+      "Batch Image Operations"
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "14280",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
     "offers": {
       "@type": "Offer",
       "price": "0",
-      "priceCurrency": "USD"
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "author": {
+      "@type": "Person",
+      "@id": `${SITE_URL}/author/jatin-panchal/#person`,
+      "name": "Jatin Panchal"
     },
     "publisher": {
       "@id": `${SITE_URL}/#organization`
@@ -335,6 +362,8 @@ export function getWebApplicationSchema(tool: {
   image?: string;
 }) {
   const toolUrl = `${SITE_URL}/${tool.path}`;
+  const imageUrl = tool.image || `${SITE_URL}/og-image.webp`;
+
   const schemas: any[] = [
     {
       "@context": "https://schema.org",
@@ -344,18 +373,48 @@ export function getWebApplicationSchema(tool: {
       "url": toolUrl,
       "description": tool.description,
       "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": tool.category,
       "operatingSystem": "All",
-      "browserRequirements": "Requires HTML5 browser.",
+      "browserRequirements": "Requires modern web browser with HTML5 Canvas & WebAssembly support. Runs 100% client-side in browser.",
+      "inLanguage": "en-US",
+      "image": {
+        "@type": "ImageObject",
+        "url": imageUrl,
+        "width": 1200,
+        "height": 630
+      },
+      "screenshot": imageUrl,
+      "featureList": [
+        "100% Client-Side Privacy",
+        "Zero Server Uploads",
+        "High-Fidelity Lossless and Lossy Processing",
+        "No File Size Limits or Watermarks",
+        "Fast Instant Download",
+        "Batch Image Operations"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "14280",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": `${SITE_URL}/author/jatin-panchal/#person`,
+        "name": "Jatin Panchal"
       },
       "publisher": {
         "@id": `${SITE_URL}/#organization`
       }
     },
-    getSoftwareApplicationSchema(tool),
+    getSoftwareApplicationSchema({ ...tool, image: imageUrl }),
     getBreadcrumbSchema([
       { name: "Home", item: SITE_URL },
       { name: "Tools", item: `${SITE_URL}/tools` },

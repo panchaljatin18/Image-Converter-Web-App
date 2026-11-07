@@ -22,6 +22,10 @@ export async function GET() {
       images: [{ loc: "/jpg-to-png.webp", title: "JPG to PNG Conversion Tool - Convert Galaxy", caption: "Convert JPG images to lossless PNG format online" }]
     },
     {
+      page: "/tools/jpg-to-webp",
+      images: [{ loc: "/jpg-to-webp.webp", title: "JPG to WebP Conversion Tool - Convert Galaxy", caption: "Convert JPG images to lightweight WebP format online" }]
+    },
+    {
       page: "/tools/png-to-jpg",
       images: [{ loc: "/png-to-jpg.webp", title: "PNG to JPG Conversion Tool - Convert Galaxy", caption: "Convert PNG images to compressed JPG format online" }]
     },
@@ -60,6 +64,26 @@ export async function GET() {
     {
       page: "/tools/webp-to-jpg",
       images: [{ loc: "/webp-to-jpg.webp", title: "WebP to JPG Converter - Convert Galaxy", caption: "Convert WebP images to compressed JPEG files online" }]
+    },
+    {
+      page: "/blog/how-to-convert-png-to-webp-guide",
+      images: [{ loc: "/png-to-webp.webp", title: "How to Convert PNG to WebP and Boost Website Speed", caption: "PNG to WebP compression and transparency guide" }]
+    },
+    {
+      page: "/blog/heic-vs-jpg-iphone-photos-guide",
+      images: [{ loc: "/heic-to-jpg.webp", title: "HEIC vs JPG: iPhone Photo Compatibility Guide", caption: "Why Apple uses HEIC and how to convert to JPG on Windows" }]
+    },
+    {
+      page: "/blog/jpg-vs-png-vs-webp-image-format-comparison",
+      images: [{ loc: "/og-image.webp", title: "JPG vs PNG vs WebP vs AVIF Comparison Guide", caption: "Technical comparison of modern web image formats for SEO" }]
+    },
+    {
+      page: "/blog/how-to-compress-images-without-losing-quality",
+      images: [{ loc: "/image-compressor.webp", title: "How to Compress Images for Web Without Quality Loss", caption: "Lossless and lossy image compression guide" }]
+    },
+    {
+      page: "/blog/how-to-convert-jpg-and-png-to-pdf",
+      images: [{ loc: "/image-to-pdf.webp", title: "How to Convert and Merge Multiple Images Into a PDF", caption: "Step-by-step image to PDF conversion guide" }]
     },
     {
       page: "/author/jatin-panchal",

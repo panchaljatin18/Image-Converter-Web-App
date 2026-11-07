@@ -35,6 +35,9 @@ const getToolName = (slug) => {
     "heic-to-jpg": "HEIC to JPG Converter",
     "jpg-to-png": "JPG to PNG Converter",
     "png-to-jpg": "PNG to JPG Converter",
+    "png-to-webp": "PNG to WebP Converter",
+    "jpg-to-webp": "JPG to WebP Converter",
+    "png-to-avif": "PNG to AVIF Converter",
     "webp-converter": "WebP Converter",
     "webp-to-jpg": "WebP to JPG Converter",
     "image-compressor": "Image Compressor",
@@ -79,6 +82,23 @@ export default async function BlogPostPage({ params }) {
       />
 
       <Container>
+        {/* Breadcrumb Navigation */}
+        <nav aria-label="Breadcrumb" className="mb-4">
+          <ol className="flex items-center gap-2 text-[0.8rem] text-[#94a3b8] list-none p-0 m-0 flex-wrap">
+            <li>
+              <Link href="/" className="hover:text-white transition-colors no-underline text-[#94a3b8]">Home</Link>
+            </li>
+            <li className="text-white/30">/</li>
+            <li>
+              <Link href="/blog" className="hover:text-white transition-colors no-underline text-[#94a3b8]">Blog</Link>
+            </li>
+            <li className="text-white/30">/</li>
+            <li className="text-white font-medium truncate max-w-[280px]" aria-current="page">
+              {post.frontmatter.title}
+            </li>
+          </ol>
+        </nav>
+
         {/* Back Link */}
         <Link
           href="/blog"

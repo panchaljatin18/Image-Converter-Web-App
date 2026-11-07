@@ -880,16 +880,16 @@ export default function Hero() {
               ))}
             </div>
 
-            <div className="flex gap-3 sm:gap-3.5">
+            <div className="flex gap-3 md:gap-3.5">
               <Link href="/tools" className="no-underline flex-1 min-w-0">
-                <Button variant="secondary" size="lg" className="w-full justify-center">
-                  <FileImage size={18} />
+                <Button variant="secondary" size="xl" className="w-full justify-center">
+                  <FileImage size={20} />
                   Browse Tools
                 </Button>
               </Link>
               <a href="#converter-panel" className="no-underline flex-1 min-w-0">
-                <Button variant="primary" size="lg" className="w-full justify-center">
-                  <Zap size={18} />
+                <Button variant="primary" size="xl" className="w-full justify-center">
+                  <Zap size={20} />
                   Start Converting
                 </Button>
               </a>

@@ -2,22 +2,24 @@ import ToolPageLayout from "@/components/ToolPageLayout";
 import { constructMetadata } from "@/lib/metadata";
 import PNGToWebPTool from "@/components/tools/PNGToWebPTool";
 
-const TOOL_TITLE = "PNG to WebP Converter – Free Online Tool";
+const TOOL_TITLE = "PNG to WebP Converter – Convert PNG to WebP Online Free";
 const TOOL_DESCRIPTION =
   "Convert PNG graphics to modern WebP format online. Reduce image file size by up to 80% while preserving alpha transparency for faster website load times. 100% private browser processing.";
 
 const baseMetadata = constructMetadata({
-  title: "PNG to WebP Converter | Convert Galaxy",
+  title: "PNG to WebP Converter – Convert PNG to WebP Online Free | ConvertGalaxy",
   description:
-    "Convert PNG to WebP online free. Shrink image file size up to 80% while retaining full alpha transparency to boost website speed and Core Web Vitals.",
+    "Convert PNG to WebP online for free. Shrink image file size up to 80% while retaining full alpha transparency to boost website speed and Core Web Vitals with 100% private browser processing.",
   canonicalPath: "/tools/png-to-webp",
   ogImage: "https://www.convertgalaxy.com/png-to-webp.webp",
   keywords: [
     "png to webp",
     "png to webp converter",
-    "png to webp converter free",
-    "Online Image Converter for Free",
+    "convert png to webp",
     "png to webp online",
+    "png to webp converter free",
+    "transparent png to webp",
+    "free image converter",
   ],
 });
 
@@ -46,7 +48,8 @@ export const metadata = {
 };
 
 const relatedTools = Object.freeze([
-  { name: "PNG to AVIF", href: "/tools/png-to-avif", icon: "🚀" },
+  { name: "JPG to WebP", href: "/tools/jpg-to-webp", icon: "🚀" },
+  { name: "PNG to AVIF", href: "/tools/png-to-avif", icon: "✨" },
   { name: "PNG to JPG", href: "/tools/png-to-jpg", icon: "🖼️" },
   { name: "WebP Converter", href: "/tools/webp-converter", icon: "⚡" },
   { name: "WebP to JPG", href: "/tools/webp-to-jpg", icon: "📸" },

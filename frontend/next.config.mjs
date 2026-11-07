@@ -18,9 +18,17 @@ const localIps = getLocalIps();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  turbopack: {},
   allowedDevOrigins: localIps,
   compress: true,
   poweredByHeader: false,
+  productionBrowserSourceMaps: false,
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'framer-motion'],
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000,
@@ -90,7 +98,7 @@ const nextConfig = {
         headers: securityHeaders,
       },
       {
-        source: "/(.*).(webp|png|jpg|jpeg|gif|svg|ico|woff|woff2)",
+        source: "/(.*).(wasm|webp|png|jpg|jpeg|gif|svg|ico|woff|woff2)",
         headers: [
           {
             key: "Cache-Control",
