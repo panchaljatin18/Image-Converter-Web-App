@@ -317,11 +317,15 @@ export default function Navbar() {
               onClick={() => {
                 setMobileOpen((prev) => !prev);
               }}
-              className="flex lg:hidden w-10 h-10 rounded-lg bg-white/10 border border-white/15 items-center justify-center cursor-pointer text-white z-[1001] transition-all"
+              className="flex lg:hidden w-10 h-10 rounded-lg bg-white/10 hover:bg-white/15 active:scale-95 border border-white/15 items-center justify-center cursor-pointer text-white z-[1001] transition-all select-none"
               aria-label="Toggle mobile navigation menu"
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+              {mobileOpen ? (
+                <X size={22} className="transition-transform duration-250 rotate-90" />
+              ) : (
+                <Menu size={22} className="transition-transform duration-250 rotate-0" />
+              )}
             </button>
           </div>
         </Container>
@@ -331,22 +335,22 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 bg-black/60 z-[9998] backdrop-blur-[4px]"
-          style={{ zIndex: 9998 }}
+          className="fixed inset-0 bg-black/60 z-[998] backdrop-blur-[4px] transition-opacity duration-300"
+          style={{ zIndex: 998 }}
         />
       )}
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed top-0 right-0 bottom-0 w-[300px] bg-[#13131f] border-l border-indigo-500/20 z-[9999] overflow-y-auto p-6 pt-20 transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 bottom-0 w-[300px] max-w-[85vw] bg-[#13131f]/98 backdrop-blur-[20px] border-l border-indigo-500/20 z-[999] overflow-y-auto p-6 pt-20 transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           mobileOpen
-            ? "translate-x-0"
-            : "translate-x-full"
+            ? "translate-x-0 opacity-100 visible pointer-events-auto shadow-[-12px_0_35px_rgba(0,0,0,0.8)]"
+            : "translate-x-full opacity-0 invisible pointer-events-none"
         }`}
         style={{
           transform: mobileOpen ? "translateX(0)" : "translateX(100%)",
-          transition: "transform 0.3s ease",
-          zIndex: 9999,
+          transition: "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease",
+          zIndex: 999,
         }}
       >
         <nav className="flex flex-col gap-1">
@@ -402,23 +406,25 @@ export default function Navbar() {
 
 
           <div className="mt-6 flex flex-col gap-2.5">
-            <Link href="/tools" className="no-underline">
+            <Link href="/tools" onClick={() => setMobileOpen(false)} className="no-underline">
               <Button variant="primary" className="w-full justify-center">
                 <Zap size={16} />
                 All Tools
               </Button>
             </Link>
 
-
             {user ? (
               <button
-                onClick={logout}
+                onClick={() => {
+                  logout();
+                  setMobileOpen(false);
+                }}
                 className="w-full justify-center inline-flex items-center gap-2 font-semibold transition-all duration-250 cursor-pointer text-white border border-red-500/30 bg-red-500/10 py-3 px-6 rounded-xl text-[0.875rem] text-center"
               >
                 Sign Out
               </button>
             ) : (
-              <Link href="/login" className="no-underline">
+              <Link href="/login" onClick={() => setMobileOpen(false)} className="no-underline">
                 <button
                   className="w-full justify-center inline-flex items-center gap-2 font-semibold transition-all duration-250 cursor-pointer text-white border border-white/15 bg-white/5 py-3 px-6 rounded-xl text-[0.875rem] text-center"
                 >
