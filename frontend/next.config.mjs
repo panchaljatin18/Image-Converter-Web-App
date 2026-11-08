@@ -2,12 +2,11 @@ import os from 'os';
 
 const getLocalIps = () => {
   const interfaces = os.networkInterfaces();
-  const ips = ['localhost', '127.0.0.1'];
+  const ips = ['localhost', '127.0.0.1', '0.0.0.0', '::1'];
   for (const name of Object.keys(interfaces)) {
     for (const iface of interfaces[name]) {
       if (iface.family === 'IPv4' && !iface.internal) {
         ips.push(iface.address);
-        ips.push(`${iface.address}:3000`);
       }
     }
   }
@@ -21,12 +20,19 @@ const nextConfig = {
   turbopack: {},
   allowedDevOrigins: [
     ...localIps,
-    '*.trycloudflare.com',
     'trycloudflare.com',
+    '*.trycloudflare.com',
+    '**.trycloudflare.com',
     'complications-estate-instrumental-mar.trycloudflare.com',
+    'ngrok-free.app',
     '*.ngrok-free.app',
+    '**.ngrok-free.app',
+    'ngrok.io',
     '*.ngrok.io',
+    '**.ngrok.io',
+    'loca.lt',
     '*.loca.lt',
+    '**.loca.lt',
   ],
   compress: true,
   poweredByHeader: false,

@@ -16,6 +16,7 @@ import {
   Crop,
   RefreshCw,
   FileText,
+  Sparkles,
 } from "lucide-react";
 import Container from "./Container";
 import Button from "./Button";
@@ -34,6 +35,41 @@ const tools = [
     href: "/tools/png-to-jpg",
     icon: <RefreshCw size={16} />,
     color: "#06b6d4",
+  },
+  {
+    name: "PNG to WebP",
+    desc: "Shrink PNG images up to 80%",
+    href: "/tools/png-to-webp",
+    icon: <Zap size={16} />,
+    color: "#3b82f6",
+  },
+  {
+    name: "JPG to WebP",
+    desc: "Convert JPG to fast WebP format",
+    href: "/tools/jpg-to-webp",
+    icon: <Zap size={16} />,
+    color: "#06b6d4",
+  },
+  {
+    name: "WebP to JPG",
+    desc: "Convert WebP web images to JPG",
+    href: "/tools/webp-to-jpg",
+    icon: <RefreshCw size={16} />,
+    color: "#ea580c",
+  },
+  {
+    name: "HEIC to JPG",
+    desc: "Convert Apple iPhone HEIC to JPG",
+    href: "/tools/heic-to-jpg",
+    icon: <FileImage size={16} />,
+    color: "#06b6d4",
+  },
+  {
+    name: "PNG to AVIF",
+    desc: "Convert to next-gen AVIF format",
+    href: "/tools/png-to-avif",
+    icon: <Sparkles size={16} />,
+    color: "#8b5cf6",
   },
   {
     name: "WebP Converter",
@@ -220,15 +256,15 @@ export default function Navbar() {
 
                   {/* Dropdown */}
                   <div
-                    className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[540px] z-[9999] transition-all duration-200 origin-top ${
+                    className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[580px] xl:w-[620px] z-[9999] transition-all duration-200 origin-top ${
                       dropdownOpen
                         ? "opacity-100 visible translate-y-0 scale-100 pointer-events-auto"
                         : "opacity-0 invisible translate-y-2 scale-95 pointer-events-none"
                     }`}
                   >
-                    <div className="bg-[#121220] border border-indigo-500/30 rounded-2xl p-3.5 shadow-[0_24px_60px_rgba(0,0,0,0.95),0_0_0_1px_rgba(99,102,241,0.2)]">
+                    <div className="bg-[#121220] border border-indigo-500/30 rounded-2xl p-4 shadow-[0_24px_60px_rgba(0,0,0,0.95),0_0_0_1px_rgba(99,102,241,0.2)] max-h-[75vh] overflow-y-auto">
                       <div className="flex items-center justify-between px-2 pb-2.5 mb-2 border-b border-white/6 text-[0.7rem] text-[#94a3b8] font-bold tracking-wider uppercase">
-                        <span>Online Image Tools</span>
+                        <span>Online Image Tools (13)</span>
                         <Link
                           href="/tools"
                           onClick={() => setDropdownOpen(false)}
@@ -314,43 +350,52 @@ export default function Navbar() {
             {/* Mobile Menu Toggle */}
             <button
               type="button"
-              onClick={() => {
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
                 setMobileOpen((prev) => !prev);
               }}
-              className="flex lg:hidden w-10 h-10 rounded-lg bg-white/10 hover:bg-white/15 active:scale-95 border border-white/15 items-center justify-center cursor-pointer text-white z-[1001] transition-all select-none"
-              aria-label="Toggle mobile navigation menu"
+              className="relative flex lg:hidden w-10 h-10 rounded-lg bg-white/10 hover:bg-white/15 active:bg-white/20 border border-white/15 items-center justify-center cursor-pointer text-white z-[1001] transition-all select-none"
+              style={{ touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}
+              aria-label={mobileOpen ? "Close mobile menu" : "Open mobile menu"}
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? (
-                <X size={22} className="transition-transform duration-250 rotate-90" />
-              ) : (
-                <Menu size={22} className="transition-transform duration-250 rotate-0" />
-              )}
+              <div className="relative w-5 h-5 flex items-center justify-center">
+                <Menu
+                  size={22}
+                  className={`absolute inset-0 m-auto transition-all duration-300 ease-in-out ${
+                    mobileOpen ? "opacity-0 rotate-90 scale-75 pointer-events-none" : "opacity-100 rotate-0 scale-100"
+                  }`}
+                />
+                <X
+                  size={22}
+                  className={`absolute inset-0 m-auto transition-all duration-300 ease-in-out ${
+                    mobileOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75 pointer-events-none"
+                  }`}
+                />
+              </div>
             </button>
           </div>
         </Container>
       </header>
 
       {/* Mobile Overlay */}
-      {mobileOpen && (
-        <div
-          onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 bg-black/60 z-[998] backdrop-blur-[4px] transition-opacity duration-300"
-          style={{ zIndex: 998 }}
-        />
-      )}
+      <div
+        onClick={() => setMobileOpen(false)}
+        className={`fixed inset-0 bg-black/60 z-[998] transition-opacity duration-300 ${
+          mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        style={{ zIndex: 998 }}
+      />
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed top-0 right-0 bottom-0 w-[300px] max-w-[85vw] bg-[#13131f]/98 backdrop-blur-[20px] border-l border-indigo-500/20 z-[999] overflow-y-auto p-6 pt-20 transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          mobileOpen
-            ? "translate-x-0 opacity-100 visible pointer-events-auto shadow-[-12px_0_35px_rgba(0,0,0,0.8)]"
-            : "translate-x-full opacity-0 invisible pointer-events-none"
+        className={`fixed top-0 right-0 bottom-0 w-[310px] max-w-[85vw] bg-[#121220] border-l border-indigo-500/20 z-[999] overflow-y-auto p-6 pt-20 transition-transform duration-300 ease-out shadow-[-12px_0_40px_rgba(0,0,0,0.85)] ${
+          mobileOpen ? "translate-x-0 pointer-events-auto" : "translate-x-full pointer-events-none"
         }`}
         style={{
-          transform: mobileOpen ? "translateX(0)" : "translateX(100%)",
-          transition: "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease",
           zIndex: 999,
+          WebkitOverflowScrolling: "touch",
         }}
       >
         <nav className="flex flex-col gap-1">
@@ -365,7 +410,7 @@ export default function Navbar() {
                       : "text-[#94a3b8] border-transparent"
                     }`}
                 >
-                  <span>{link.name}</span>
+                  <span>{link.name} (13)</span>
                   <ChevronDown
                     size={16}
                     className={`transition-transform duration-200 text-[#94a3b8] ${mobileToolsOpen ? "rotate-180" : ""}`}
@@ -385,7 +430,7 @@ export default function Navbar() {
               )}
               {link.hasDropdown && (
                 <div
-                  className={`pl-4 mt-1 flex flex-col gap-0.5 overflow-hidden transition-all duration-300 ease-in-out ${mobileToolsOpen ? "max-h-[400px] opacity-100 py-1" : "max-h-0 opacity-0 pointer-events-none"
+                  className={`pl-3 mt-1 flex flex-col gap-1 overflow-hidden transition-all duration-300 ease-in-out ${mobileToolsOpen ? "max-h-[600px] opacity-100 py-1" : "max-h-0 opacity-0 pointer-events-none"
                     }`}
                 >
                   {tools.map((tool) => (
@@ -393,17 +438,25 @@ export default function Navbar() {
                       key={tool.href}
                       href={tool.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-2 p-2 rounded-lg no-underline text-[#64748b] text-[0.85rem] transition-all duration-200 hover:text-white"
+                      className="flex items-center gap-2.5 p-2 rounded-lg no-underline text-[#94a3b8] text-[0.85rem] transition-all duration-200 hover:text-white hover:bg-white/5 group"
                     >
-                      <span style={{ color: tool.color }}>{tool.icon}</span>
-                      {tool.name}
+                      <span
+                        className="w-6 h-6 rounded flex items-center justify-center shrink-0 border"
+                        style={{
+                          background: `${tool.color}15`,
+                          borderColor: `${tool.color}30`,
+                          color: tool.color,
+                        }}
+                      >
+                        {tool.icon}
+                      </span>
+                      <span className="font-medium group-hover:text-white">{tool.name}</span>
                     </Link>
                   ))}
                 </div>
               )}
             </div>
           ))}
-
 
           <div className="mt-6 flex flex-col gap-2.5">
             <Link href="/tools" onClick={() => setMobileOpen(false)} className="no-underline">
