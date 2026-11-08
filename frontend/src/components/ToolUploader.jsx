@@ -112,7 +112,7 @@ export default function ToolUploader({
 
     const timer = setTimeout(() => {
       document.addEventListener("click", handleOutsideClick);
-      document.addEventListener("touchstart", handleOutsideClick);
+      document.addEventListener("touchstart", handleOutsideClick, { passive: true });
     }, 50);
 
     return () => {

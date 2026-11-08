@@ -1,27 +1,11 @@
-import dynamic from "next/dynamic";
 import Hero from "@/sections/HomePage/Hero";
+import ToolsGrid from "@/sections/HomePage/ToolsGrid";
+import Features from "@/sections/HomePage/Features";
+import HowItWorks from "@/sections/HomePage/HowItWorks";
+import FaqPreview from "@/sections/HomePage/FaqPreview";
+import CtaBanner from "@/sections/HomePage/CtaBanner";
 import SEO from "@/components/SEO";
 import { constructMetadata } from "@/lib/metadata";
-
-const SectionSkeleton = () => (
-  <div className="w-full min-h-[280px] bg-white/[0.01] my-6 rounded-2xl animate-pulse border border-white/5" />
-);
-
-const ToolsGrid = dynamic(() => import("@/sections/HomePage/ToolsGrid"), {
-  loading: () => <SectionSkeleton />,
-});
-const Features = dynamic(() => import("@/sections/HomePage/Features"), {
-  loading: () => <SectionSkeleton />,
-});
-const HowItWorks = dynamic(() => import("@/sections/HomePage/HowItWorks"), {
-  loading: () => <SectionSkeleton />,
-});
-const FaqPreview = dynamic(() => import("@/sections/HomePage/FaqPreview"), {
-  loading: () => <SectionSkeleton />,
-});
-const CtaBanner = dynamic(() => import("@/sections/HomePage/CtaBanner"), {
-  loading: () => <SectionSkeleton />,
-});
 
 export const metadata = constructMetadata({
   title: "Free Image Converter – JPG, PNG & WebP | ConvertGalaxy",

@@ -39,16 +39,6 @@ body::-webkit-scrollbar {
   }
 }
 
-/* ─── Proportional scaler wrapper ───────────────────────────────── */
-/*
- * Always renders at 1366 px (master design width).
- * The JS DesktopScaler sets zoom dynamically so the rendered output
- * fills the real viewport perfectly — no layout changes to master.
- */
-#app-scaler {
-  width: 1366px;
-  min-height: 100vh;
-}
 
 /* ─── Logo Responsive Scaling and Alignment ─── */
 .logo-nav-desktop,

@@ -175,7 +175,7 @@ export default function Navbar() {
       }
     };
     document.addEventListener("click", handleOutsideClick);
-    document.addEventListener("touchstart", handleOutsideClick);
+    document.addEventListener("touchstart", handleOutsideClick, { passive: true });
     return () => {
       document.removeEventListener("click", handleOutsideClick);
       document.removeEventListener("touchstart", handleOutsideClick);

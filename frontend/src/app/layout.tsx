@@ -9,7 +9,7 @@ import { GLOBAL_SEO_DEFAULTS } from "@/lib/metadata"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
-const Footer = dynamic(() => import("@/components/Footer"))
+import Footer from "@/components/Footer"
 
 const inter = Inter({
   subsets: ["latin"],
