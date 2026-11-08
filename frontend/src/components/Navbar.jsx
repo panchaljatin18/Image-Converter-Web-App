@@ -317,7 +317,7 @@ export default function Navbar() {
               onClick={() => {
                 setMobileOpen((prev) => !prev);
               }}
-              className="flex lg:hidden w-10 h-10 rounded-lg bg-white/10 border border-white/15 items-center justify-center cursor-pointer text-white z-[1001] active:scale-95 transition-all"
+              className="flex lg:hidden w-10 h-10 rounded-lg bg-white/10 border border-white/15 items-center justify-center cursor-pointer text-white z-[1001] transition-all"
               aria-label="Toggle mobile navigation menu"
               aria-expanded={mobileOpen}
             >

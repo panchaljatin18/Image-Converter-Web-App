@@ -19,7 +19,15 @@ const localIps = getLocalIps();
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   turbopack: {},
-  allowedDevOrigins: localIps,
+  allowedDevOrigins: [
+    ...localIps,
+    '*.trycloudflare.com',
+    'trycloudflare.com',
+    'complications-estate-instrumental-mar.trycloudflare.com',
+    '*.ngrok-free.app',
+    '*.ngrok.io',
+    '*.loca.lt',
+  ],
   compress: true,
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
