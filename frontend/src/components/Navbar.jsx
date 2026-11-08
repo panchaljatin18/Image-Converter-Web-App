@@ -256,14 +256,14 @@ export default function Navbar() {
 
                   {/* Dropdown */}
                   <div
-                    className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[580px] xl:w-[620px] z-[9999] transition-all duration-200 origin-top ${
+                    className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[360px] z-[9999] transition-all duration-200 origin-top ${
                       dropdownOpen
                         ? "opacity-100 visible translate-y-0 scale-100 pointer-events-auto"
                         : "opacity-0 invisible translate-y-2 scale-95 pointer-events-none"
                     }`}
                   >
-                    <div className="bg-[#121220] border border-indigo-500/30 rounded-2xl p-4 shadow-[0_24px_60px_rgba(0,0,0,0.95),0_0_0_1px_rgba(99,102,241,0.2)] max-h-[75vh] overflow-y-auto">
-                      <div className="flex items-center justify-between px-2 pb-2.5 mb-2 border-b border-white/6 text-[0.7rem] text-[#94a3b8] font-bold tracking-wider uppercase">
+                    <div className="bg-[#121220] border border-indigo-500/30 rounded-2xl p-3 shadow-[0_20px_50px_rgba(0,0,0,0.95),0_0_0_1px_rgba(99,102,241,0.2)]">
+                      <div className="flex items-center justify-between px-2 pb-2 mb-1.5 border-b border-white/6 text-[0.7rem] text-[#94a3b8] font-bold tracking-wider uppercase">
                         <span>Online Image Tools (13)</span>
                         <Link
                           href="/tools"
@@ -273,33 +273,16 @@ export default function Navbar() {
                           View all →
                         </Link>
                       </div>
-                      <div className="grid grid-cols-2 gap-1.5">
+                      <div className="grid grid-cols-2 gap-x-2 gap-y-1">
                         {tools.map((tool) => (
                           <Link
                             key={tool.href}
                             href={tool.href}
                             onClick={() => setDropdownOpen(false)}
                             aria-label={`Open ${tool.name}`}
-                            className="flex items-center gap-3 p-2.5 rounded-xl no-underline text-[#cbd5e1] border border-transparent hover:border-indigo-500/20 hover:bg-indigo-500/10 hover:text-white transition-all duration-150 group"
+                            className="flex items-center px-2.5 py-1.5 rounded-lg no-underline text-[#cbd5e1] hover:text-white hover:bg-indigo-500/15 hover:border-indigo-500/20 border border-transparent font-medium text-[0.825rem] transition-all duration-150 truncate"
                           >
-                            <span
-                              className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border transition-transform duration-200 group-hover:scale-105"
-                              style={{
-                                background: `${tool.color}18`,
-                                borderColor: `${tool.color}35`,
-                                color: tool.color,
-                              }}
-                            >
-                              {tool.icon}
-                            </span>
-                            <div className="flex flex-col min-w-0">
-                              <span className="font-bold text-[0.85rem] text-[#f8fafc] group-hover:text-indigo-300 transition-colors truncate">
-                                {tool.name}
-                              </span>
-                              <span className="text-[0.725rem] text-[#94a3b8] truncate">
-                                {tool.desc}
-                              </span>
-                            </div>
+                            <span className="truncate">{tool.name}</span>
                           </Link>
                         ))}
                       </div>
