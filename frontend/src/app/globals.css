@@ -39,60 +39,6 @@ body::-webkit-scrollbar {
   }
 }
 
-
-/* ─── Logo Responsive Scaling and Alignment ─── */
-.logo-nav-desktop,
-.logo-footer-desktop {
-  display: none !important;
-}
-
-.logo-nav-mobile,
-.logo-footer-mobile {
-  display: flex !important;
-  align-items: center;
-  margin-left: -8px; /* Align mobile margin to -ml-2 */
-}
-
-.logo-nav-mobile img {
-  height: 34px;
-  width: auto;
-  object-fit: contain;
-}
-
-.logo-footer-mobile img {
-  height: 55px;
-  width: auto;
-  object-fit: contain;
-}
-
-@media (min-width: 768px) {
-  /* Desktop Layout - align left edges using negative margins */
-  .logo-nav-desktop,
-  .logo-footer-desktop {
-    display: flex !important;
-    align-items: center;
-    margin-left: -4px; /* Align desktop margin to -ml-11.5 */
-  }
-
-  .logo-nav-desktop img {
-    height: 38px;
-    width: auto;
-    object-fit: contain;
-  }
-
-  .logo-footer-desktop img {
-    height: 85px;
-    width: auto;
-    object-fit: contain;
-  }
-
-  /* Hide Mobile Layout on Desktop */
-  .logo-nav-mobile,
-  .logo-footer-mobile {
-    display: none !important;
-  }
-}
-
 /* Custom Scrollbar Styles for Premium Dark Aesthetic */
 ::-webkit-scrollbar {
   width: 8px;
@@ -231,7 +177,6 @@ a, button, input, select, textarea, [role="button"] {
 
 .animate-float-slow {
   animation: floatSlow 6s ease-in-out infinite;
-  will-change: transform;
 }
 
 

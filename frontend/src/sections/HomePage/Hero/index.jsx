@@ -337,17 +337,6 @@ export default function Hero() {
     return () => clearInterval(interval);
   }, [isAutoCycling, file, isSourceDropdownOpen, isTargetDropdownOpen, sourceFormat]);
 
-  const floatingAnim = {
-    animate: {
-      y: [0, -6, 0],
-      transition: {
-        duration: 6,
-        repeat: Infinity,
-        ease: "easeInOut",
-      },
-    },
-  };
-
   const handleSwap = useCallback(() => {
     setIsAutoCycling(false);
     const prevSource = sourceFormat;

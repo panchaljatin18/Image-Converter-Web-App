@@ -6,7 +6,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
 import {
-  Image as ImageIcon,
   Menu,
   X,
   ChevronDown,
@@ -206,7 +205,7 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-[1000] backdrop-blur-[20px] transition-all duration-300 ${scrolled
+        className={`fixed top-0 left-0 right-0 z-[1000] backdrop-blur-md lg:backdrop-blur-[20px] transition-all duration-300 ${scrolled
             ? "py-1.5 bg-[#0f0f1a]/95 border-b border-indigo-500/15"
             : "py-2.5 bg-[#0f0f1a]/70 border-b border-white/5"
           }`}

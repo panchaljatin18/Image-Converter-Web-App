@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
-  Image as ImageIcon,
   Mail,
   ArrowUpRight,
 } from "lucide-react";
@@ -112,10 +111,10 @@ const footerLegal = [
 ];
 
 const authRoutes = new Set(["/login", "/forgot-password", "/reset-password"]);
+const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer() {
   const pathname = usePathname();
-  const currentYear = new Date().getFullYear();
 
   if (authRoutes.has(pathname) || pathname.startsWith("/admin")) {
     return null;
@@ -252,7 +251,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="flex items-center justify-between py-6 gap-4 flex-wrap">
           <p className="text-[#64748b] text-[0.85rem]">
-            © {currentYear} Converter Galaxy. All rights reserved.
+            © {CURRENT_YEAR} Converter Galaxy. All rights reserved.
           </p>
           <p className="text-[#64748b] text-[0.85rem]">
             Made by <Link href="/" className="text-[#818cf8] no-underline transition-colors duration-200 hover:text-[#f8fafc]">Jatin Panchal</Link>
