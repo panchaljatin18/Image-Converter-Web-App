@@ -8,35 +8,16 @@ import SEO from "@/components/SEO";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({
-  title: "Free Image Converter – JPG, PNG & WebP | ConvertGalaxy",
+  title: "Free Online Image Converter – JPG, PNG, WebP & More | ConvertGalaxy",
   description:
-    "Convert JPG, PNG, WebP, HEIC & PDF online for free with ConvertGalaxy. Fast, private, browser-based image converter with no file limits or quality loss.",
+    "Convert JPG, PNG, WebP, HEIC and PDF images online for free. Fast browser-based tools with no signup required. 13 image tools in one place.",
   canonicalPath: "",
   keywords: [
-    "image converter",
+    "free image converter",
     "online image converter",
-    "jpg to png",
-    "png to jpg",
-    "webp converter",
-    "pdf to image",
-    "image compressor",
-    "image resizer",
-    "crop image",
-    "jpg to webp",
-    "png to webp",
-    "png to avif",
-    "webp to jpg",
-    "avif to jpg",
-    "avif to png",
-    "avif to heic",
-    "convert galaxy",
-    "ConvertGalaxy",
-    "Convert-Galaxy",
-    "convert-galaxy",
-    "jpg to heic",
-    "png to heic",
-    "webp to heic",
-    "avif to heic",
+    "image format converter",
+    "convert images online",
+    "jpg png webp converter",
   ],
 });
 

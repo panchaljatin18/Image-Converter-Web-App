@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/metadata";
 import { getBlogPosts } from "@/lib/blog";
 
-export const revalidate = 0; // Dynamic sitemap revalidation
+export const revalidate = 86400; // Revalidate sitemap once per day
 
 /**
  * Generates the XML sitemap dynamically using Next.js Metadata Route API.

@@ -12,7 +12,7 @@ const JpgToWebPTool = dynamic(() => import("@/components/tools/JpgToWebPTool"), 
 
 const TOOL_TITLE = "JPG to WebP Converter – Convert JPG to WebP Online Free";
 const TOOL_DESCRIPTION =
-  "Convert JPG to WebP online for free. Shrink image file size by up to 35% without losing visual quality. Boost website loading speed and Google Core Web Vitals with 100% private browser processing.";
+  "Convert JPG to WebP online for free. WebP typically produces smaller file sizes than JPG at comparable visual quality, helping improve website loading speed and Google Core Web Vitals. 100% private browser processing.";
 
 const baseMetadata = constructMetadata({
   title: "JPG to WebP Converter – Convert JPG to WebP Online Free | ConvertGalaxy",
@@ -72,7 +72,7 @@ export default function JpgToWebPPage() {
     <ToolPageLayout
       title={TOOL_TITLE}
       description={TOOL_DESCRIPTION}
-      uiDescription="Convert JPG/JPEG photographs to modern WebP format instantly. Shrink file sizes by up to 35% without visible quality degradation. 100% private, client-side browser processing."
+      uiDescription="Convert JPG/JPEG photographs to modern WebP format instantly. WebP files are typically smaller than JPG at the same visual quality, helping speed up your website. 100% private, client-side browser processing."
       icon="⚡"
       color="#06b6d4"
       gradient="linear-gradient(135deg, #06b6d4, #3b82f6)"

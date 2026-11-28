@@ -5,11 +5,11 @@ export const SITE_URL = "https://www.convertgalaxy.com";
 export const GLOBAL_SEO_DEFAULTS = {
   applicationName: "ConvertGalaxy",
   title: {
-    default: "ConvertGalaxy – Free Online Image Converter & Compressor",
+    default: "ConvertGalaxy – Free Online Image Converter & Tools",
     template: "%s | ConvertGalaxy",
   },
   description:
-    "Free online image converter to convert JPG, PNG, WebP, HEIC & PDF in your browser without losing quality. 100% private with no signup required.",
+    "Free online image converter. Convert JPG, PNG, WebP, HEIC and PDF images in your browser with no signup required. 13 tools — fast, private, free.",
   keywords: [
     "free image converter",
     "online image converter",
@@ -41,9 +41,9 @@ export const GLOBAL_SEO_DEFAULTS = {
     locale: "en_US",
     url: SITE_URL,
     siteName: "Convert Galaxy",
-    title: "Convert Galaxy – Free Online Image Converter & Compressor",
+    title: "ConvertGalaxy – Free Online Image Converter & Tools",
     description:
-      "Free online image converter & batch compressor. Convert JPG, PNG, WebP, HEIC & PDF without losing quality. 100% private, no watermark.",
+      "Free online image converter. Convert JPG, PNG, WebP, HEIC and PDF images in your browser. 13 tools — fast, private, no signup required.",
     images: [
       {
         url: `${SITE_URL}/og-image.webp`,
@@ -55,9 +55,9 @@ export const GLOBAL_SEO_DEFAULTS = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Convert Galaxy – Free Online Image Converter & Compressor",
+    title: "ConvertGalaxy – Free Online Image Converter & Tools",
     description:
-      "Compress and convert images online for free. Fast, private browser-based batch image converter for JPG, PNG, WebP, HEIC & PDF.",
+      "Convert images online for free. Fast, private browser-based image converter for JPG, PNG, WebP, HEIC and PDF. No signup required.",
     images: [`${SITE_URL}/og-image.webp`],
     creator: "@ConvertGalaxy",
     site: "@ConvertGalaxy",

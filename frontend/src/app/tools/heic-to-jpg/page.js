@@ -13,7 +13,7 @@ const HeicToJpgTool = dynamic(() => import("@/components/tools/HeicToJpgTool"), 
 export const metadata = constructMetadata({
   title: "HEIC to JPG Converter – Convert iPhone HEIC to JPG Online Free | ConvertGalaxy",
   description:
-    "Convert Apple iPhone HEIC and HEIF photos to universal JPG format online for free. Retain original camera EXIF metadata and resolution with 100% private browser processing.",
+    "Convert Apple iPhone HEIC and HEIF photos to universal JPG format online for free. Optionally preserve or strip EXIF metadata. Processed locally in your browser using WebAssembly — no server upload.",
   canonicalPath: "/tools/heic-to-jpg",
   ogImage: "https://www.convertgalaxy.com/heic-to-jpg.webp",
   keywords: [
@@ -63,10 +63,10 @@ export default function HeicToJpgPage() {
   return (
     <ToolPageLayout
       title="HEIC to JPG Converter – Convert iPhone Photos to JPG Online"
-      description="Convert Apple HEIC photos to universal JPG format instantly. Preserve original camera resolution and EXIF metadata without uploading files to external servers."
+      description="Convert Apple HEIC photos to universal JPG format instantly. Optionally preserve or strip camera EXIF metadata. Processed locally in your browser using WebAssembly — no server upload required."
       uiDescription={
         <span>
-          Convert Apple iPhone HEIC and HEIF photos to universal JPG format instantly with custom quality & EXIF metadata controls. 100% private browser-side processing.
+          Convert Apple iPhone HEIC and HEIF photos to universal JPG format instantly with custom quality &amp; EXIF metadata controls. Processed locally in your browser — no server upload.
         </span>
       }
       icon="📱"

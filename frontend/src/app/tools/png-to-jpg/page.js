@@ -12,7 +12,7 @@ const PngToJpgTool = dynamic(() => import("@/components/tools/PngToJpgTool"), {
 
 export const metadata = constructMetadata({
   title: "PNG to JPG Converter – Convert PNG to JPG Online Free | ConvertGalaxy",
-  description: "Convert PNG to JPG online for free. Adjust compression quality, fill transparent backgrounds cleanly, and reduce file size up to 90% with 100% private browser processing.",
+  description: "Convert PNG to JPG online for free. Adjust compression quality, fill transparent backgrounds with a custom color, and reduce file size. 100% private browser processing.",
   canonicalPath: "/tools/png-to-jpg",
   ogImage: "https://www.convertgalaxy.com/png-to-jpg.webp",
   keywords: [

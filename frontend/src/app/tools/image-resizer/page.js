@@ -11,17 +11,19 @@ const ImageResizerTool = dynamic(() => import("@/components/tools/ImageResizerTo
 });
 
 export const metadata = constructMetadata({
-  title: "Image Resizer – Resize Image Online by Pixels & Percentage Free | ConvertGalaxy",
-  description: "Resize images to exact pixel dimensions (width & height), percentages, or social media aspect ratios online for free. Lock aspect ratios with 100% private browser processing.",
+  title: "Image Resizer – Resize Images Online by Pixels & Percentage Free | ConvertGalaxy",
+  description: "Resize images to exact pixel dimensions (width & height) or by percentage online for free. Lock aspect ratio to prevent distortion. File resizer, pixel resizer, and photo size converter — 100% private browser processing.",
   canonicalPath: "/tools/image-resizer",
   ogImage: "https://www.convertgalaxy.com/image-resizer.webp",
   keywords: [
     "image resizer",
     "resize image",
-    "resize image in pixels",
+    "file resizer",
+    "pixel resizer",
+    "change pixel size",
+    "photo size converter",
+    "resolution converter",
     "resize image online free",
-    "resize image by percentage",
-    "free image resizer",
   ]
 });
 

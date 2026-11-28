@@ -3,8 +3,8 @@ import PrivacyContent from "@/sections/PrivacyPage/PrivacyContent";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({
-  title: "Privacy Policy",
-  description: "ConvertGalaxy's privacy policy. Learn how we handle your data — spoiler: we don't collect or store any images or personal data.",
+  title: "Privacy Policy | ConvertGalaxy",
+  description: "Read ConvertGalaxy's privacy policy. Understand how we handle your data — standard image processing happens entirely in your browser and images are never uploaded to our servers.",
   canonicalPath: "/privacy",
 });
 

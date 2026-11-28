@@ -12,7 +12,7 @@ const ImageCompressorTool = dynamic(() => import("@/components/tools/ImageCompre
 
 export const metadata = constructMetadata({
   title: "Image Compressor – Compress JPG, PNG & WebP Online Free | ConvertGalaxy",
-  description: "Compress JPG, PNG, and WebP images online for free without losing quality. Shrink image file size up to 90% for faster page loads, email attachments, and Discord emojis. 100% private.",
+  description: "Compress JPG, PNG, and WebP images online for free. Reduce file size significantly with adjustable quality settings for faster page loads and email attachments. 100% private browser processing.",
   canonicalPath: "/tools/image-compressor",
   ogImage: "https://www.convertgalaxy.com/image-compressor.webp",
   keywords: [
@@ -42,11 +42,11 @@ const relatedTools = [
 export default function ImageCompressorPage() {
   return (
     <ToolPageLayout
-      title="Image Compressor – Compress Images Online Without Quality Loss"
-      description="Shrink PNG, JPG & WebP image file sizes up to 90% without degrading visual sharpness or text clarity. Perfect for PageSpeed optimization, Discord emojis, and email attachments."
+      title="Image Compressor – Reduce Image File Size Online Free"
+      description="Compress PNG, JPG and WebP images online with adjustable quality settings. Reduce file sizes for faster page loads, email attachments, and web uploads. 100% private in your browser."
       uiDescription={
         <span>
-          Shrink PNG, JPG & WebP image file sizes up to 90% without degrading visual sharpness or text clarity. Perfect for PageSpeed optimization and email attachments. 100% private in your browser.
+          Compress PNG, JPG and WebP images with adjustable quality settings. Significantly reduce file sizes for faster page loads, email attachments, and web uploads. 100% private in your browser.
         </span>
       }
       icon="🗜️"

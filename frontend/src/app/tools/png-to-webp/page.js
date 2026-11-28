@@ -4,12 +4,12 @@ import PNGToWebPTool from "@/components/tools/PNGToWebPTool";
 
 const TOOL_TITLE = "PNG to WebP Converter – Convert PNG to WebP Online Free";
 const TOOL_DESCRIPTION =
-  "Convert PNG graphics to modern WebP format online. Reduce image file size by up to 80% while preserving alpha transparency for faster website load times. 100% private browser processing.";
+  "Convert PNG graphics to modern WebP format online. WebP supports full alpha transparency and typically achieves smaller file sizes than PNG, helping speed up website load times. 100% private browser processing.";
 
 const baseMetadata = constructMetadata({
   title: "PNG to WebP Converter – Convert PNG to WebP Online Free | ConvertGalaxy",
   description:
-    "Convert PNG to WebP online for free. Shrink image file size up to 80% while retaining full alpha transparency to boost website speed and Core Web Vitals with 100% private browser processing.",
+    "Convert PNG to WebP online for free. WebP supports full alpha transparency and typically produces smaller files than PNG, boosting website speed and Core Web Vitals. 100% private browser processing.",
   canonicalPath: "/tools/png-to-webp",
   ogImage: "https://www.convertgalaxy.com/png-to-webp.webp",
   keywords: [
@@ -71,7 +71,7 @@ const toolFaqs = [
   },
   {
     q: "How much file size reduction can I expect when converting PNG to WebP?",
-    a: "Converting lossless PNG graphics to lossy or lossless WebP typically reduces image file sizes by 40% to 80% with zero noticeable loss in visual quality.",
+    a: "Converting PNG to WebP typically reduces image file sizes meaningfully — results vary by image content. Lossy WebP at high quality settings often produces noticeably smaller files than lossless PNG while maintaining good visual quality.",
   },
   {
     q: "Are my uploaded PNG photos safe and private?",

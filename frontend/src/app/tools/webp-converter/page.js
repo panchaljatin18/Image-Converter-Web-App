@@ -12,7 +12,7 @@ const WebPConverterTool = dynamic(() => import("@/components/tools/WebPConverter
 
 export const metadata = constructMetadata({
   title: "WebP Converter – Free Online WebP Image Converter | ConvertGalaxy",
-  description: "Convert JPG, PNG, GIF, and images to and from WebP online for free. Reduce file size up to 80% with lossless or lossy options and 100% private browser processing.",
+  description: "Convert JPG, PNG, GIF and other images to and from WebP online for free. WebP typically offers smaller file sizes than JPG and PNG with adjustable quality. 100% private browser processing.",
   canonicalPath: "/tools/webp-converter",
   ogImage: "https://www.convertgalaxy.com/webp-converter.webp",
   keywords: [
