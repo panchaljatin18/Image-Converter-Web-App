@@ -21,7 +21,9 @@ html {
 html, body {
   scrollbar-width: none;        /* Firefox */
   -ms-overflow-style: none;     /* IE / Edge */
-  overflow-x: hidden;
+}
+body {
+  overflow-x: clip;
 }
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {

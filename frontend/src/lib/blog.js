@@ -626,7 +626,10 @@ export async function getRelatedBlogPosts(toolKey) {
     await dbConnect();
     await seedMarkdownToDB();
 
-    const dbPosts = await BlogPost.find({ status: { $ne: "Draft" }, relatedToolSlug: toolKey }).sort({ date: -1 });
+    const dbPosts = await BlogPost.find({ status: { $ne: "Draft" }, relatedToolSlug: toolKey })
+      .select("slug title description date image imageAlt author status")
+      .sort({ date: -1 })
+      .lean();
     posts = dbPosts.map(post => ({
       slug: post.slug,
       frontmatter: {
@@ -640,8 +643,6 @@ export async function getRelatedBlogPosts(toolKey) {
         author: post.author || "Convert Galaxy Team",
         status: post.status || "Draft",
       },
-      content: post.content,
-      htmlContent: post.htmlContent || "",
     }));
   } catch (e) {
     console.error("Error fetching related posts from DB:", e);

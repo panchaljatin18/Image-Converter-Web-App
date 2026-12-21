@@ -49,33 +49,6 @@ export default function PngToAvifTool() {
 
   const isLossless = compressionMode === "lossless";
 
-  // Pre-warm WASM encoder in background when idle so conversion starts instantly
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const preload = () => {
-      loadAvifCodec().catch(() => {});
-    };
-
-    let idleId;
-    let timerId;
-
-    if ("requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(preload);
-    } else {
-      timerId = setTimeout(preload, 1000);
-    }
-
-    return () => {
-      if (idleId && "cancelIdleCallback" in window) {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timerId) {
-        clearTimeout(timerId);
-      }
-    };
-  }, []);
-
   // Clean up object URLs on unmount or when new result is generated
   useEffect(() => {
     return () => {
@@ -106,6 +79,8 @@ export default function PngToAvifTool() {
     }
 
     setFile(selectedFile);
+    // Warm up AVIF WASM encoder only once a valid file is selected
+    loadAvifCodec().catch(() => {});
   }, []);
 
   const uploaderActivity = useMemo(() => {
