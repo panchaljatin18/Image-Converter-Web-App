@@ -500,6 +500,66 @@ export default function Hero() {
   const target = targetFormat ? (ALL_FORMAT_LOOKUP.get(targetFormat) || null) : null;
   const source = getSourceFormat(file);
 
+  const clearOutputUrl = useCallback(() => {
+    if (outputUrlRef.current) {
+      URL.revokeObjectURL(outputUrlRef.current);
+      outputUrlRef.current = "";
+    }
+  }, []);
+
+  useEffect(
+    () => () => {
+      clearOutputUrl();
+    },
+    [clearOutputUrl]
+  );
+
+  const handleFile = useCallback(
+    (candidate) => {
+      const message = validateImageFile(candidate);
+      if (inputRef.current) {
+        inputRef.current.value = "";
+      }
+
+      if (message) {
+        setError(message);
+        return;
+      }
+
+      clearOutputUrl();
+      setError("");
+      setResult(null);
+      setFile(candidate);
+      setProgress(0);
+      setConverting(false);
+
+      if (candidate) {
+        const detected = getSourceFormat(candidate);
+        if (detected && detected.label !== "AUTO" && detected.label !== "FILE") {
+          setSourceFormat(detected.label.toLowerCase());
+        } else {
+          const ext = candidate.name.split(".").pop()?.toLowerCase();
+          if (ext) {
+            setSourceFormat(ext);
+          }
+        }
+      }
+
+      // Extract image dimensions for scaling UI
+      if (candidate) {
+        const tempImg = new window.Image();
+        const objectUrl = URL.createObjectURL(candidate);
+        tempImg.src = objectUrl;
+        tempImg.onload = () => {
+          setImgWidth(tempImg.naturalWidth);
+          setImgHeight(tempImg.naturalHeight);
+          URL.revokeObjectURL(objectUrl);
+        };
+      }
+    },
+    [clearOutputUrl]
+  );
+
   const handleUrlLoad = useCallback(async (url) => {
     if (!url) return;
     setIsLoadingUrl(true);
@@ -560,66 +620,6 @@ export default function Hero() {
       setIsLoadingUrl(false);
     }
   }, [handleFile]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const clearOutputUrl = useCallback(() => {
-    if (outputUrlRef.current) {
-      URL.revokeObjectURL(outputUrlRef.current);
-      outputUrlRef.current = "";
-    }
-  }, []);
-
-  useEffect(
-    () => () => {
-      clearOutputUrl();
-    },
-    [clearOutputUrl]
-  );
-
-  const handleFile = useCallback(
-    (candidate) => {
-      const message = validateImageFile(candidate);
-      if (inputRef.current) {
-        inputRef.current.value = "";
-      }
-
-      if (message) {
-        setError(message);
-        return;
-      }
-
-      clearOutputUrl();
-      setError("");
-      setResult(null);
-      setFile(candidate);
-      setProgress(0);
-      setConverting(false);
-
-      if (candidate) {
-        const detected = getSourceFormat(candidate);
-        if (detected && detected.label !== "AUTO" && detected.label !== "FILE") {
-          setSourceFormat(detected.label.toLowerCase());
-        } else {
-          const ext = candidate.name.split(".").pop()?.toLowerCase();
-          if (ext) {
-            setSourceFormat(ext);
-          }
-        }
-      }
-
-      // Extract image dimensions for scaling UI
-      if (candidate) {
-        const tempImg = new window.Image();
-        const objectUrl = URL.createObjectURL(candidate);
-        tempImg.src = objectUrl;
-        tempImg.onload = () => {
-          setImgWidth(tempImg.naturalWidth);
-          setImgHeight(tempImg.naturalHeight);
-          URL.revokeObjectURL(objectUrl);
-        };
-      }
-    },
-    [clearOutputUrl]
-  );
 
   const handleDrop = useCallback(
     (event) => {
