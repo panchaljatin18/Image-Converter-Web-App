@@ -559,7 +559,7 @@ export default function Hero() {
     } finally {
       setIsLoadingUrl(false);
     }
-  }, [file]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [handleFile]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const clearOutputUrl = useCallback(() => {
     if (outputUrlRef.current) {
@@ -660,6 +660,10 @@ export default function Hero() {
 
       let targetWidth = 2000;
       let targetHeight = 2000;
+      let sourceX = 0;
+      let sourceY = 0;
+      let sourceWidth = 2000;
+      let sourceHeight = 2000;
       let blob = null;
 
       const effectiveTargetFormat = (targetFormat || "png").toLowerCase().trim();
@@ -693,10 +697,8 @@ export default function Hero() {
           }
         }
 
-        let sourceX = 0;
-        let sourceY = 0;
-        let sourceWidth = img.naturalWidth || 2000;
-        let sourceHeight = img.naturalHeight || 2000;
+        sourceWidth = img.naturalWidth || 2000;
+        sourceHeight = img.naturalHeight || 2000;
 
         if (activeTool === "crop") {
           if (cropAspect === "1:1") {
@@ -792,7 +794,7 @@ export default function Hero() {
       setConverting(false);
       if (sourceUrl) URL.revokeObjectURL(sourceUrl);
     }
-  }, [file, activeTool, target, compressionQuality, resizeMode, resizePercent, customWidth, customHeight, cropAspect, clearOutputUrl]);
+  }, [file, activeTool, target, targetFormat, compressionQuality, resizeMode, resizePercent, customWidth, customHeight, cropAspect, clearOutputUrl, checkConversionLimit, incrementConversionCount]);
 
   const reset = useCallback(() => {
     setFile(null);

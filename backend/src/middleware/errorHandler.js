@@ -34,11 +34,13 @@ const errorHandler = (err, req, res, next) => {
 
   // ── Multer errors ─────────────────────────────────────────────────────────
   if (err instanceof multer.MulterError) {
+    const isDocRoute = req.originalUrl?.startsWith("/api/documents") || req.originalUrl?.startsWith("/api/pdf");
+    const limitBytes = isDocRoute
+      ? require("../config/constants").MAX_DOC_SIZE
+      : require("../config/constants").MAX_FILE_SIZE;
     const message =
       err.code === "LIMIT_FILE_SIZE"
-        ? `File too large. Maximum allowed size is ${
-            Math.round(require("../config/constants").MAX_FILE_SIZE / (1024 * 1024))
-          } MB.`
+        ? `File too large. Maximum allowed size is ${Math.round(limitBytes / (1024 * 1024))} MB.`
         : err.message;
 
     return res.status(400).json({ success: false, message, code: err.code });

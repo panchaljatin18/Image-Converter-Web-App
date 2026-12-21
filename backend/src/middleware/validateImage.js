@@ -73,10 +73,13 @@ const MAGIC_SIGNATURES = [
  */
 function readMagicBytes(filePath) {
   const fd = fs.openSync(filePath, "r");
-  const buffer = Buffer.alloc(16);
-  fs.readSync(fd, buffer, 0, 16, 0);
-  fs.closeSync(fd);
-  return buffer;
+  try {
+    const buffer = Buffer.alloc(16);
+    fs.readSync(fd, buffer, 0, 16, 0);
+    return buffer;
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 /**
@@ -89,8 +92,18 @@ function verifyMagicBytes(filePath, ext) {
     ".kdc",".mdc",".mef",".mos",".mrw",".nef",".nrw",".orf",
     ".pef",".raf",".raw",".rw2",".srf",".x3f",
   ];
-  // Skip magic check for RAW and SVG (text/XML)
-  if (RAW_EXTS.includes(ext) || ext === ".svg") return;
+  // Skip magic check for RAW; sanitize SVG against embedded scripts
+  if (RAW_EXTS.includes(ext)) return;
+  if (ext === ".svg") {
+    const svgContent = fs.readFileSync(filePath, "utf8");
+    if (/<script[\s>]|on\w+\s*=|javascript:|<foreignObject[\s>]/i.test(svgContent)) {
+      throw new ValidationError(
+        "SVG file contains potentially unsafe scripts or event handlers.",
+        "UNSAFE_SVG_CONTENT"
+      );
+    }
+    return;
+  }
 
   const format = ext.replace(".", "").toLowerCase();
   const signature = MAGIC_SIGNATURES.find((s) => s.formats.includes(format));

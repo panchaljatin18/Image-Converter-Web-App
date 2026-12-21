@@ -29,7 +29,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Missing required parameters" }, { status: 400 });
     }
 
-    const sourceFormat = fileName.split(".").pop()?.toLowerCase() || "unknown";
+    const safeUploadId = path.basename(uploadId).replace(/[^a-zA-Z0-9._-]/g, "_");
+    const safeFileName = path.basename(fileName).replace(/[^a-zA-Z0-9._-]/g, "_");
+    const sourceFormat = (safeFileName.split(".").pop()?.toLowerCase() || "unknown").replace(/[^a-z0-9]/g, "");
     if (!isConversionSupported(sourceFormat, targetFormat)) {
       return NextResponse.json({
         success: false,
@@ -42,7 +44,7 @@ export async function POST(req: NextRequest) {
       await mkdir(tempDir, { recursive: true });
     }
 
-    const tempFilePath = path.join(tempDir, `${uploadId}_${fileName}`);
+    const tempFilePath = path.join(tempDir, `${safeUploadId}_${safeFileName}`);
     const chunkBuffer = Buffer.from(await chunk.arrayBuffer());
 
     if (chunkIndex === 0) {
@@ -53,15 +55,13 @@ export async function POST(req: NextRequest) {
 
     // If it's the last chunk, we move it and create the job
     if (chunkIndex === totalChunks - 1) {
-      const sourceFormat = fileName.split(".").pop()?.toLowerCase() || "unknown";
-      
       await dbConnect();
 
       // Get final file size
       const stats = fs.statSync(tempFilePath);
 
       const jobRecord = await Job.create({
-        originalFileName: fileName,
+        originalFileName: safeFileName,
         sourceFormat,
         targetFormat,
         options,

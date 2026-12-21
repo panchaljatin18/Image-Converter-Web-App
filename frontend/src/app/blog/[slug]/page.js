@@ -9,7 +9,7 @@ import { constructMetadata } from "@/lib/metadata";
 import { getBlogPosts, getBlogPostBySlug } from "@/lib/blog";
 
 export const dynamicParams = true;
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();

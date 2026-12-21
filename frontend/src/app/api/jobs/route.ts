@@ -16,16 +16,27 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Missing file or targetFormat" }, { status: 400 });
     }
 
-    const sourceFormat = file.name.split(".").pop()?.toLowerCase() || "unknown";
+    const options: Record<string, any> = {};
+    for (const key of ["width", "height", "quality", "left", "top"]) {
+      const val = formData.get(key);
+      if (val !== null && val !== "") {
+        const num = Number(val);
+        if (!Number.isNaN(num)) options[key] = num;
+      }
+    }
+
+    const safeName = path.basename(file.name);
+    const sourceFormat = (safeName.split(".").pop()?.toLowerCase() || "unknown").replace(/[^a-z0-9]/g, "");
     
     // Connect DB
     await dbConnect();
 
     // Create Job in DB
     const jobRecord = await Job.create({
-      originalFileName: file.name,
+      originalFileName: safeName,
       sourceFormat,
       targetFormat,
+      options,
       status: "pending",
       progress: 0,
       fileSize: file.size,
@@ -48,6 +59,7 @@ export async function POST(req: NextRequest) {
       jobId: jobRecord._id.toString(),
       inputFilePath: filePath,
       targetFormat,
+      options,
     });
 
     return NextResponse.json({ jobId: jobRecord._id, message: "Job created" });

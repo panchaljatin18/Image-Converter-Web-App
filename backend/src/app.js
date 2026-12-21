@@ -62,7 +62,7 @@ app.use(cors({
     if (!origin) return callback(null, true);
 
     const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
-    const isLan = /^https?:\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)\d+\.\d+(:\d+)?$/.test(origin);
+    const isLan = /^https?:\/\/(192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$/.test(origin);
     const isDomain = /^https?:\/\/(www\.)?convertgalaxy\.com(:\d+)?$/.test(origin);
 
     if (
@@ -111,8 +111,11 @@ app.use("/api/onedrive",     generalLimiter);
 // ── Static file serving ───────────────────────────────────────────────────────
 app.use("/downloads", express.static(DOWNLOADS_DIR, {
   maxAge: "1d",
-  setHeaders: (res) => {
-    res.setHeader("Content-Disposition", "inline");
+  setHeaders: (res, filePath) => {
+    const ext = path.extname(filePath).toLowerCase();
+    // Force attachment for SVG/HTML/XML to prevent stored XSS execution
+    res.setHeader("Content-Disposition", ext === ".svg" || ext === ".html" || ext === ".xml" ? "attachment" : "inline");
+    res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Cache-Control", "public, max-age=86400, immutable");
     res.set("Access-Control-Allow-Origin", "*");
     res.set("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS");

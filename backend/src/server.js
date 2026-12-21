@@ -35,6 +35,27 @@ async function start() {
     }
   });
 
+  // Periodic cleanup of expired files in downloads/uploads (older than 1 hour)
+  const FILE_TTL_MS = 60 * 60 * 1000;
+  const cleanupExpiredFiles = () => {
+    const now = Date.now();
+    for (const dir of [UPLOADS_DIR, DOWNLOADS_DIR]) {
+      fs.readdir(dir, (err, entries) => {
+        if (err) return;
+        for (const name of entries) {
+          const filePath = require("path").join(dir, name);
+          fs.stat(filePath, (statErr, stats) => {
+            if (!statErr && stats.isFile() && now - stats.mtimeMs > FILE_TTL_MS) {
+              fs.unlink(filePath, () => {});
+            }
+          });
+        }
+      });
+    }
+  };
+  const cleanupTimer = setInterval(cleanupExpiredFiles, 15 * 60 * 1000);
+  cleanupTimer.unref();
+
   // ── 3. Connect to MongoDB ───────────────────────────────────────────────────
   await mongoose.connect(MONGO_URI);
   logger.info("MongoDB connected successfully.");

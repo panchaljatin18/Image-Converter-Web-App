@@ -21,8 +21,16 @@ dist/
 .env.test.local
 .env.production.local
 *.env
-frontend/.env.local
+**/.env
+**/.env.*
+!**/.env.example
+frontend/.env*
 backend/.env*
+
+# Runtime uploads and downloads
+backend/src/uploads/
+backend/src/downloads/
+frontend/public/uploads/
 
 # Testing
 coverage/

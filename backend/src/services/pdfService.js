@@ -105,7 +105,8 @@ const pdfService = {
   async optimizePdf(inputPath, originalName, dpi = 150) {
     const { filename, fullPath } = buildOutputPath(DOWNLOADS_DIR, originalName, "pdf");
     const t0 = Date.now();
-    const d  = parseInt(dpi, 10) || 150;
+    const rawDpi = parseInt(dpi, 10);
+    const d = isNaN(rawDpi) ? 150 : Math.min(600, Math.max(36, rawDpi));
 
     const args = [
       ...GS_BASE_FLAGS,

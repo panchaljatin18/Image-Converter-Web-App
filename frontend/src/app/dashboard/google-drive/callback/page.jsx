@@ -21,7 +21,13 @@ function CallbackContent() {
   };
 
   useEffect(() => {
+    let cancelled = false;
+    let retryTimer = null;
+    let redirectTimer = null;
+    let attempts = 0;
+
     const exchangeCode = async () => {
+      if (cancelled) return;
       const code = searchParams.get("code");
       const errorParam = searchParams.get("error");
 
@@ -39,31 +45,44 @@ function CallbackContent() {
 
       const token = getEffectiveToken();
       if (!token) {
-        // Retry shortly in case session initialization is in progress
-        setTimeout(exchangeCode, 1000);
+        attempts += 1;
+        if (attempts <= 5) {
+          retryTimer = setTimeout(exchangeCode, 1000);
+        } else {
+          setStatus("error");
+          setErrorMessage("You must be signed in to connect Google Drive. Please log in and try again.");
+        }
         return;
       }
 
       try {
         const redirectUri = `${window.location.origin}/dashboard/google-drive/callback`;
         const res = await googleDriveService.connect(token, code, redirectUri);
-        
+        if (cancelled) return;
+
         if (res.success) {
           setStatus("success");
-          // Redirect back to the uploader page after 2 seconds
-          setTimeout(() => {
+          redirectTimer = setTimeout(() => {
             router.push("/");
           }, 2000);
         } else {
           throw new Error(res.message || "Failed to exchange auth token.");
         }
       } catch (err) {
-        setStatus("error");
-        setErrorMessage(err.message || "An unexpected error occurred during token exchange.");
+        if (!cancelled) {
+          setStatus("error");
+          setErrorMessage(err.message || "An unexpected error occurred during token exchange.");
+        }
       }
     };
 
     exchangeCode();
+
+    return () => {
+      cancelled = true;
+      if (retryTimer) clearTimeout(retryTimer);
+      if (redirectTimer) clearTimeout(redirectTimer);
+    };
   }, [searchParams, session, user, router]);
 
   return (

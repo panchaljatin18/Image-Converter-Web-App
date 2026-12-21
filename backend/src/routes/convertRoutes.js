@@ -49,7 +49,11 @@ router.post("/jpg-to-webp",
 router.post("/heic-to-jpg",
   uploadLimiter, upload.single("image"), validateUpload,
   validateImageMiddleware,
-  convertController.convertGeneric
+  (req, res, next) => {
+    req.body = req.body || {};
+    if (!req.body.targetFormat) req.body.targetFormat = "jpg";
+    return convertController.convertGeneric(req, res, next);
+  }
 );
 
 router.post("/compress-image",

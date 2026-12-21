@@ -1,18 +1,18 @@
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
 const mailService = require("../services/mailService");
-const bcrypt = require("bcryptjs");
+const { JWT_SECRET, JWT_EXPIRES_IN, CORS_ORIGIN } = require("../config/env");
 
 // Helper to sign JWT token
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN || "7d"
+  return jwt.sign({ id }, JWT_SECRET, {
+    expiresIn: JWT_EXPIRES_IN
   });
 };
 
 // Helper to sign password reset JWT token (15 mins duration)
 const generateResetToken = (id) => {
-  return jwt.sign({ id, type: "reset" }, process.env.JWT_SECRET, {
+  return jwt.sign({ id, type: "reset" }, JWT_SECRET, {
     expiresIn: "15m"
   });
 };
@@ -23,8 +23,21 @@ const authController = {
     try {
       const { name, email, password } = req.body;
 
+      if (
+        typeof name !== "string" || !name.trim() ||
+        typeof email !== "string" || !email.trim() ||
+        typeof password !== "string" || password.length < 8
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Valid name, email, and a password of at least 8 characters are required."
+        });
+      }
+
+      const normalizedEmail = email.trim().toLowerCase();
+
       // Check if user already exists
-      const existingUser = await User.findOne({ email });
+      const existingUser = await User.findOne({ email: normalizedEmail });
       if (existingUser) {
         return res.status(400).json({
           success: false,
@@ -32,29 +45,15 @@ const authController = {
         });
       }
 
-      // Check if any existing user uses the same password
-      const users = await User.find({}).select("+password");
-      for (const u of users) {
-        if (u.password) {
-          const isMatch = await bcrypt.compare(password, u.password);
-          if (isMatch) {
-            return res.status(400).json({
-              success: false,
-              message: "This password has already been chosen by another user. Please choose a different password."
-            });
-          }
-        }
-      }
-
       // Create new user
       await User.create({
-        name,
-        email,
+        name: name.trim(),
+        email: normalizedEmail,
         password
       });
 
       // Send welcome email alert
-      await mailService.sendWelcomeEmail(email, name);
+      await mailService.sendWelcomeEmail(normalizedEmail, name.trim());
 
       return res.status(201).json({
         success: true,
@@ -120,35 +119,27 @@ const authController = {
     try {
       const { email } = req.body;
 
-      if (!email) {
+      if (typeof email !== "string" || !email.trim()) {
         return res.status(400).json({
           success: false,
           message: "Please enter your email address."
         });
       }
 
-      const user = await User.findOne({ email });
-      if (!user) {
-        return res.status(404).json({
-          success: false,
-          message: "No account found with this email address."
-        });
+      const normalizedEmail = email.trim().toLowerCase();
+      const user = await User.findOne({ email: normalizedEmail });
+
+      if (user) {
+        // Generate secure reset token and email it (never expose in HTTP response)
+        const resetToken = generateResetToken(user._id);
+        const primaryOrigin = CORS_ORIGIN.split(",")[0].trim() || "http://localhost:3000";
+        const resetUrl = `${primaryOrigin}/reset-password?token=${resetToken}`;
+        await mailService.sendPasswordResetEmail(user.email, user.name, resetUrl);
       }
-
-      // Generate secure reset token
-      const resetToken = generateResetToken(user._id);
-
-      // Create reset link (pointing to frontend reset page)
-      const resetUrl = `${process.env.CORS_ORIGIN || "http://localhost:3000"}/reset-password?token=${resetToken}`;
-
-      // In production, you would send this via email.
-      // Here, we return it in the response for simulation and simple UI demonstration.
-      console.log(`[PASSWORD RESET LINK]: ${resetUrl}`);
 
       return res.status(200).json({
         success: true,
-        message: "Password reset link generated successfully. Please check your inbox.",
-        resetUrl: resetUrl // Returned for development/demo ease
+        message: "If an account exists with this email, a password reset link has been sent."
       });
     } catch (error) {
       next(error);
@@ -177,7 +168,7 @@ const authController = {
       // Verify reset token
       let decoded;
       try {
-        decoded = jwt.verify(token, process.env.JWT_SECRET);
+        decoded = jwt.verify(token, JWT_SECRET);
       } catch (err) {
         return res.status(400).json({
           success: false,
@@ -269,7 +260,14 @@ const authController = {
         });
       }
 
-      const { sub: googleId, email, name, picture: avatar } = payload;
+      const { sub: googleId, email, email_verified: emailVerified, name, picture: avatar } = payload;
+
+      if (!email || !emailVerified) {
+        return res.status(401).json({
+          success: false,
+          message: "Google account email must be verified."
+        });
+      }
 
       logger.info("[GOOGLE OAUTH]: Searching MongoDB for user...", { email, googleId });
       let user = await User.findOne({ $or: [{ googleId }, { email }] });

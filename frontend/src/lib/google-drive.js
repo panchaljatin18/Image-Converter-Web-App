@@ -1,7 +1,9 @@
 export async function getDriveFiles(accessToken, folderId = "root", query = "", pageToken = "") {
-  let q = `trashed = false and '${folderId}' in parents and (mimeType = 'application/vnd.google-apps.folder' or mimeType starts with 'image/' or mimeType = 'application/pdf')`;
+  const safeFolderId = String(folderId || "root").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+  let q = `trashed = false and '${safeFolderId}' in parents and (mimeType = 'application/vnd.google-apps.folder' or mimeType starts with 'image/' or mimeType = 'application/pdf')`;
   if (query) {
-    q += ` and name contains '${query.replace(/'/g, "\\'")}'`;
+    const safeQuery = String(query).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    q += ` and name contains '${safeQuery}'`;
   }
 
   const driveUrl = new URL("https://www.googleapis.com/drive/v3/files");

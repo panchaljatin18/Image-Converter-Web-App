@@ -43,23 +43,25 @@ export async function GET(req, { params }) {
       });
     }
 
-    // 2. Fallback to filesystem for backward compatibility
-    const filePath = path.join(process.cwd(), "public", "uploads", "blog", filename);
-    if (!fs.existsSync(filePath)) {
+    // 2. Fallback to filesystem for backward compatibility (prevent path traversal)
+    const safeFilename = path.basename(filename);
+    const blogDir = path.resolve(process.cwd(), "public", "uploads", "blog");
+    const filePath = path.resolve(blogDir, safeFilename);
+    if (!filePath.startsWith(blogDir + path.sep) || !fs.existsSync(filePath)) {
       return new Response("Image not found", { status: 404 });
     }
 
-    const extension = filename.split(".").pop()?.toLowerCase();
+    const extension = safeFilename.split(".").pop()?.toLowerCase();
     let fileBuffer = fs.readFileSync(filePath);
     let contentType = "image/webp";
 
     if (extension === "heic" || extension === "heif") {
       try {
-        const { execSync } = await import("child_process");
+        const { execFileSync } = await import("child_process");
         const tempJpgPath = filePath.replace(/\.(heic|heif)$/i, `_temp_${Date.now()}.jpg`);
 
-        // Convert HEIC to temp JPG on the fly using ImageMagick
-        execSync(`magick "${filePath}" "${tempJpgPath}"`);
+        // Convert HEIC to temp JPG on the fly using ImageMagick (no shell)
+        execFileSync("magick", [filePath, tempJpgPath]);
 
         // Read converted JPG buffer
         fileBuffer = fs.readFileSync(tempJpgPath);

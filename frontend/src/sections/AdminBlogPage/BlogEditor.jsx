@@ -1255,11 +1255,13 @@ export default function BlogEditor({ initialSlug = null }) {
 
     if (initialSlug) {
       setLoading(true);
-      fetch(`/api/admin/blog/${initialSlug}`)
+      fetch(`/api/admin/blog/${encodeURIComponent(initialSlug)}`, { cache: "no-store" })
         .then((res) => res.json())
         .then((data) => {
           if (data.success && data.post) {
             const { frontmatter, content, htmlContent: serverHtml } = data.post;
+            const resolvedSlug = data.post.slug || initialSlug;
+            activeSlugRef.current = resolvedSlug;
             
             // If local draft exists and is not corrupted, prioritize restored draft
             const isDraftCorrupted = savedDraft && (JSON.stringify(savedDraft).includes("wp-block-preview-pane") || JSON.stringify(savedDraft).includes("___PROTECTED_RAW"));
@@ -1316,7 +1318,7 @@ export default function BlogEditor({ initialSlug = null }) {
               calculateStats(content);
             }
           } else {
-            setErrorMsg("Failed to load blog post details.");
+            setErrorMsg(data.error || "Failed to load blog post details.");
           }
         })
         .catch((err) => {
@@ -2132,12 +2134,26 @@ export default function BlogEditor({ initialSlug = null }) {
   const [initialBlocks, setInitialBlocks] = useState(null);
 
   const handleBlockSave = async (htmlOutput, blocksJson, targetStatus = "Draft") => {
+    if (!title || !title.trim()) {
+      setErrorMsg("Please enter a post title before saving or publishing.");
+      return;
+    }
+
     setSaving(true);
     setErrorMsg("");
     setSuccessMsg("");
 
-    const currentSlug = slug || title.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
-    const slugToUse = activeSlugRef.current || currentSlug;
+    const sanitizeSlug = (val) =>
+      String(val || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "");
+
+    const currentSlug = sanitizeSlug(slug) || sanitizeSlug(title) || `post-${Date.now()}`;
+    const slugToUse = activeSlugRef.current ? sanitizeSlug(activeSlugRef.current) : "";
 
     const structuredBlocks = (blocksJson && Array.isArray(blocksJson.blocks))
       ? blocksJson
@@ -2175,13 +2191,18 @@ export default function BlogEditor({ initialSlug = null }) {
       if (resData.success) {
         const nextSlug = resData.slug || currentSlug;
         activeSlugRef.current = nextSlug;
+        setSlug(nextSlug);
         setInitialBlocks(structuredBlocks);
         currentBlocksRef.current = structuredBlocks.blocks;
         setStatus(targetStatus);
         if (typeof window !== "undefined") {
           window.localStorage.removeItem(DRAFT_KEY);
         }
-        setSuccessMsg(`Post saved successfully as ${targetStatus}!`);
+        setSuccessMsg(
+          targetStatus === "Published"
+            ? "Post published successfully! Live on /blog."
+            : "Post saved as Draft successfully!"
+        );
         setTimeout(() => setSuccessMsg(""), 3000);
       } else {
         setErrorMsg(resData.error || "Failed to save post.");

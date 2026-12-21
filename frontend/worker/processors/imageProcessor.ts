@@ -53,9 +53,13 @@ export async function processImage(inputPath: string, outputPath: string, target
     pipeline = pipeline.withMetadata();
   }
 
-  // Handle format-specific options
-  const quality = options.quality ? Math.round(options.quality * 100) : 90;
-  const finalQuality = quality > 100 ? 90 : (quality < 1 ? 90 : quality);
+  // Handle format-specific options (accept both 0-1 and 1-100 quality scales)
+  const rawQuality = Number(options.quality);
+  let finalQuality = 90;
+  if (!Number.isNaN(rawQuality) && rawQuality > 0) {
+    const scaled = rawQuality <= 1 ? Math.round(rawQuality * 100) : Math.round(rawQuality);
+    finalQuality = Math.min(100, Math.max(1, scaled));
+  }
 
   if (options.bgColor) {
     pipeline = pipeline.flatten({ background: options.bgColor });

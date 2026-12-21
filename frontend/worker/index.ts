@@ -31,6 +31,10 @@ const MONGODB_URI =
 mongoose
   .connect(MONGODB_URI)
   .then(() => console.log("Worker connected to MongoDB"))
+  .catch((err) => {
+    console.error("Worker MongoDB connection failed:", err);
+    process.exit(1);
+  });
 
 // Connect Redis
 const redisUrl = new URL(process.env.REDIS_URL || "redis://127.0.0.1:6379")

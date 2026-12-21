@@ -1,4 +1,4 @@
-import { ZipArchive, TarArchive } from "archiver";
+import archiver from "archiver";
 import fs from "fs";
 import path from "path";
 
@@ -7,31 +7,32 @@ export async function processArchive(inputPath: string, outputPath: string, targ
   
   return new Promise((resolve, reject) => {
     const output = fs.createWriteStream(outputPath);
-    let format = cleanFormat;
+    let format: "zip" | "tar";
     
     // archiver natively supports zip and tar.
     // GZ target is implemented by using tar format with gzip compression option enabled.
-    if (cleanFormat === "gz") {
+    if (cleanFormat === "gz" || cleanFormat === "tar") {
       format = "tar";
+    } else if (cleanFormat === "zip") {
+      format = "zip";
+    } else {
+      reject(new Error(`Unsupported archive format: ${cleanFormat}`));
+      return;
     }
     
     const archiveOptions = cleanFormat === "gz"
       ? { gzip: true, gzipOptions: { level: 9 } }
       : { zlib: { level: 9 } };
 
-    let archive: any;
-    if (format === "zip") {
-      archive = new ZipArchive(archiveOptions);
-    } else if (format === "tar") {
-      archive = new TarArchive(archiveOptions);
-    } else {
-      reject(new Error(`Unsupported archive format: ${format}`));
-      return;
-    }
+    const archive = archiver(format, archiveOptions);
 
     output.on("close", () => {
       console.log(`Archiving finished. Total bytes: ${archive.pointer()}`);
       resolve();
+    });
+
+    output.on("error", (err: any) => {
+      reject(err);
     });
 
     archive.on("error", (err: any) => {

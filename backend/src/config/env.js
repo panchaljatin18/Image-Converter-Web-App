@@ -19,7 +19,13 @@ module.exports = {
   MONGO_URI: process.env.MONGO_URI || "mongodb://localhost:27017/image_converter",
 
   // ── Auth ──────────────────────────────────────────────────────────────────────
-  JWT_SECRET: process.env.JWT_SECRET || "change_me_in_production",
+  JWT_SECRET: (() => {
+    if (process.env.JWT_SECRET) return process.env.JWT_SECRET;
+    if ((process.env.NODE_ENV || "development") === "production") {
+      throw new Error("FATAL: JWT_SECRET environment variable must be set in production.");
+    }
+    return "dev_jwt_secret_change_me";
+  })(),
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || "7d",
 
   // ── CORS ──────────────────────────────────────────────────────────────────────

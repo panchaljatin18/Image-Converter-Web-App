@@ -9,5 +9,11 @@ export async function generateMetadata({ params }) {
 
 export default async function EditPostPage({ params }) {
   const { slug } = await params;
-  return <BlogEditor initialSlug={slug} />;
+  let decodedSlug = slug;
+  try {
+    decodedSlug = decodeURIComponent(slug);
+  } catch {
+    decodedSlug = slug;
+  }
+  return <BlogEditor initialSlug={decodedSlug} />;
 }

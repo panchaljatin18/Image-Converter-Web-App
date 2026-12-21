@@ -144,7 +144,7 @@ const listFiles = async (user, { folderId = "", query = "", pageToken = "", redi
     url.searchParams.set("q", query);
   } else if (folderId) {
     // List folder children
-    url = new URL(`https://graph.microsoft.com/v1.0/me/drive/items/${folderId}/children`);
+    url = new URL(`https://graph.microsoft.com/v1.0/me/drive/items/${encodeURIComponent(folderId)}/children`);
   } else {
     // Root folder children
     url = new URL("https://graph.microsoft.com/v1.0/me/drive/root/children");
@@ -155,7 +155,14 @@ const listFiles = async (user, { folderId = "", query = "", pageToken = "", redi
     url.searchParams.set("$select", "id,name,size,file,folder");
   }
 
-  const fetchUrl = pageToken ? pageToken : url.toString();
+  let fetchUrl = url.toString();
+  if (pageToken) {
+    const parsed = new URL(pageToken);
+    if (parsed.protocol !== "https:" || parsed.hostname !== "graph.microsoft.com") {
+      throw new Error("Invalid OneDrive pagination token.");
+    }
+    fetchUrl = parsed.toString();
+  }
 
   const response = await fetch(fetchUrl, {
     headers: {
@@ -203,7 +210,7 @@ const listFiles = async (user, { folderId = "", query = "", pageToken = "", redi
  */
 const getFileMetadata = async (user, fileId, redirectUri) => {
   const token = await getOneDriveClientToken(user, redirectUri);
-  const response = await fetch(`https://graph.microsoft.com/v1.0/me/drive/items/${fileId}`, {
+  const response = await fetch(`https://graph.microsoft.com/v1.0/me/drive/items/${encodeURIComponent(fileId)}`, {
     headers: {
       "Authorization": `Bearer ${token}`
     }
@@ -229,7 +236,7 @@ const getFileMetadata = async (user, fileId, redirectUri) => {
 const downloadFile = async (user, fileId, redirectUri) => {
   const token = await getOneDriveClientToken(user, redirectUri);
 
-  const response = await fetch(`https://graph.microsoft.com/v1.0/me/drive/items/${fileId}/content`, {
+  const response = await fetch(`https://graph.microsoft.com/v1.0/me/drive/items/${encodeURIComponent(fileId)}/content`, {
     headers: {
       "Authorization": `Bearer ${token}`
     }

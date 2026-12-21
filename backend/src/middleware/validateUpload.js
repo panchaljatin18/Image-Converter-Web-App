@@ -17,7 +17,7 @@ const ValidationError = require("../errors/ValidationError");
 function validateUpload(req, _res, next) {
   if (!req.file) {
     return next(new ValidationError(
-      "No file uploaded. Please attach an image file with the field name \"image\".",
+      "No file uploaded. Please attach a file to convert.",
       "FILE_MISSING"
     ));
   }

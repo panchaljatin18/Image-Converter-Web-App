@@ -23,13 +23,13 @@ export async function POST(req) {
     const data = await req.json();
     const { slug, title, description, date, focusKeyword, relatedToolSlug, image, imageAlt, imageTitle, author, status, content, editorHtml, content_blocks } = data;
 
-    if (!slug || !title) {
-      return NextResponse.json({ success: false, error: "Slug and Title are required." }, { status: 400 });
+    if (!title || !String(title).trim()) {
+      return NextResponse.json({ success: false, error: "Title is required." }, { status: 400 });
     }
 
     // Save/write to MongoDB
-    await saveBlogPost(slug, {
-      title,
+    const saved = await saveBlogPost(slug, {
+      title: String(title).trim(),
       description: description || "",
       date: date || new Date().toISOString().split("T")[0],
       focusKeyword: focusKeyword || "",
@@ -44,7 +44,12 @@ export async function POST(req) {
       content_blocks: content_blocks || null,
     });
 
-    return NextResponse.json({ success: true, message: "Blog post created successfully." });
+    return NextResponse.json({
+      success: true,
+      message: "Blog post created successfully.",
+      slug: saved.slug,
+      status: saved.status,
+    });
   } catch (error) {
     console.error("Error in POST /api/admin/blog:", error);
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });

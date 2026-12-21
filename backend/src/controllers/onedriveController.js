@@ -196,6 +196,14 @@ const downloadFile = async (req, res, next) => {
     res.setHeader("Content-Type", metadata.mimeType || "application/octet-stream");
     res.setHeader("Content-Disposition", `attachment; filename="${encodeURIComponent(metadata.name)}"`);
 
+    dataStream.on("error", (streamErr) => {
+      console.error("OneDrive download stream error:", streamErr);
+      if (!res.headersSent) {
+        res.status(502).json({ success: false, message: "Stream interrupted while downloading from OneDrive." });
+      } else {
+        res.destroy(streamErr);
+      }
+    });
     dataStream.pipe(res);
   } catch (err) {
     console.error("Error downloading OneDrive file:", err);

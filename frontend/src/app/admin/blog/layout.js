@@ -47,22 +47,31 @@ export default function AdminLayout({ children }) {
   const [authError, setAuthError] = useState("");
 
   useEffect(() => {
-    const checkSession = () => {
-      const sessionAuth =
-        typeof window !== "undefined" &&
-        sessionStorage.getItem("cg_admin_session") === "authorized";
-      if (sessionAuth && user) {
-        setIsAuthorized(true);
-      } else {
-        document.cookie =
-          "cg_admin_session=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC; sameSite=strict;";
-        sessionStorage.removeItem("cg_admin_session");
-        setIsAuthorized(false);
+    let cancelled = false;
+    const checkSession = async () => {
+      try {
+        const res = await fetch("/api/admin/auth", { cache: "no-store" });
+        const data = await res.json();
+        if (!cancelled) {
+          if (data.authenticated) {
+            sessionStorage.setItem("cg_admin_session", "authorized");
+            setIsAuthorized(true);
+          } else {
+            sessionStorage.removeItem("cg_admin_session");
+            setIsAuthorized(false);
+          }
+        }
+      } catch {
+        if (!cancelled) setIsAuthorized(false);
+      } finally {
+        if (!cancelled) setChecking(false);
       }
-      setChecking(false);
     };
     checkSession();
-  }, [pathname, user, setUser]);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -91,9 +100,10 @@ export default function AdminLayout({ children }) {
     }
   };
 
-  const handleLogout = () => {
-    document.cookie =
-      "cg_admin_session=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC; sameSite=strict;";
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/admin/auth", { method: "DELETE" });
+    } catch {}
     sessionStorage.removeItem("cg_admin_session");
     setIsAuthorized(false);
     setPassword("");

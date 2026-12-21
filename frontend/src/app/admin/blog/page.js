@@ -15,13 +15,13 @@ export default function BlogAdminDashboard() {
     setLoading(true);
     setErrorMsg("");
 
-    fetch("/api/admin/blog", { signal: controller.signal })
+    fetch("/api/admin/blog", { signal: controller.signal, cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (data.success && data.posts) {
           setPosts(data.posts);
         } else {
-          setErrorMsg("Failed to retrieve blog posts.");
+          setErrorMsg(data.error || "Failed to retrieve blog posts.");
         }
       })
       .catch((err) => {
@@ -208,7 +208,7 @@ export default function BlogAdminDashboard() {
                           </span>
                         </td>
                         <td className="flex items-center gap-2">
-                          <Link href={`/admin/blog/${post.slug}`} className="no-underline">
+                          <Link href={`/admin/blog/${encodeURIComponent(post.slug)}`} className="no-underline">
                             <button className="admin-btn admin-btn-secondary py-1.5 px-3 flex items-center gap-1.5 cursor-pointer text-xs">
                               <Edit size={12} /> Edit
                             </button>
@@ -263,7 +263,7 @@ export default function BlogAdminDashboard() {
 
                     {/* Actions */}
                     <div className="flex items-center gap-2 pt-1 border-t border-white/5">
-                      <Link href={`/admin/blog/${post.slug}`} className="no-underline flex-1">
+                      <Link href={`/admin/blog/${encodeURIComponent(post.slug)}`} className="no-underline flex-1">
                         <button className="admin-btn admin-btn-secondary w-full justify-center py-2 text-xs min-h-[40px] cursor-pointer">
                           <Edit size={13} /> Edit Post
                         </button>

@@ -24,7 +24,7 @@ export const authOptions = {
       },
       async authorize(credentials) {
         try {
-          const API_URL = getApiUrl();
+          const API_URL = getApiUrl() || process.env.BACKEND_URL || "http://localhost:5000";
           const res = await fetch(`${API_URL}/api/auth/login`, {
             method: "POST",
             headers: {
@@ -78,7 +78,13 @@ export const authOptions = {
     strategy: "jwt",
     maxAge: 7 * 24 * 60 * 60
   },
-  secret: process.env.NEXTAUTH_SECRET || "converter-galaxy-jwt-secret-key-2026",
+  secret: (() => {
+    if (process.env.NEXTAUTH_SECRET) return process.env.NEXTAUTH_SECRET;
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("FATAL: NEXTAUTH_SECRET must be set in production.");
+    }
+    return "dev-nextauth-secret-change-me";
+  })(),
   trustHost: true,
   pages: {
     signIn: "/login"

@@ -69,9 +69,18 @@ const documentService = {
         );
       }
 
-      // Move to downloads with a unique name
+      // Move to downloads with a unique name (handle cross-device EXDEV)
       const { filename, fullPath } = buildOutputPath(DOWNLOADS_DIR, originalName, ext);
-      fs.renameSync(loOutput, fullPath);
+      try {
+        fs.renameSync(loOutput, fullPath);
+      } catch (err) {
+        if (err.code === "EXDEV") {
+          fs.copyFileSync(loOutput, fullPath);
+          fs.unlinkSync(loOutput);
+        } else {
+          throw err;
+        }
+      }
 
       logger.tool("libreoffice", `${originalName} → ${filename}`, { ms: Date.now() - t0 });
       return { filename, fullPath };

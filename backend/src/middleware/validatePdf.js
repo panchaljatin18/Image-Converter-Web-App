@@ -32,10 +32,13 @@ const {
  */
 function readHeader(filePath) {
   const fd = fs.openSync(filePath, "r");
-  const buf = Buffer.alloc(8);
-  fs.readSync(fd, buf, 0, 8, 0);
-  fs.closeSync(fd);
-  return buf;
+  try {
+    const buf = Buffer.alloc(8);
+    fs.readSync(fd, buf, 0, 8, 0);
+    return buf;
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 /**

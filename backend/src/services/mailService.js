@@ -97,6 +97,35 @@ const mailService = {
     } catch (err) {
       logger.error(`[MAIL SERVICE]: Failed to send login alert email to ${to}`, { error: err.message });
     }
+  },
+
+  async sendPasswordResetEmail(to, name, resetUrl) {
+    const transporter = initTransporter();
+    const mailOptions = {
+      from: process.env.SMTP_FROM || `"ConvertGalaxy" <no-reply@convertgalaxy.com>`,
+      to,
+      subject: "Password Reset Request - ConvertGalaxy",
+      text: `Hello ${name || "there"},\n\nWe received a request to reset your ConvertGalaxy password.\n\nClick the link below to reset your password (valid for 15 minutes):\n${resetUrl}\n\nIf you did not request this, you can safely ignore this email.\n\nBest regards,\nConvertGalaxy Team`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #0f0f1a; color: #f8fafc;">
+          <h2 style="color: #6366f1; text-align: center;">Reset Your Password</h2>
+          <p style="color: #e2e8f0;">Hello <strong>${name || "there"}</strong>,</p>
+          <p style="color: #e2e8f0;">We received a request to reset your ConvertGalaxy password. This link expires in 15 minutes.</p>
+          <p style="text-align: center; margin: 24px 0;">
+            <a href="${resetUrl}" style="background-color: #7c3aed; color: #ffffff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold;">Reset Password</a>
+          </p>
+          <p style="color: #94a3b8; font-size: 12px;">If you did not request this, you can safely ignore this email.</p>
+        </div>
+      `
+    };
+
+    try {
+      const info = await transporter.sendMail(mailOptions);
+      logger.info(`[MAIL SERVICE]: Password reset email sent to ${to} (${info.messageId})`);
+      return info;
+    } catch (err) {
+      logger.error(`[MAIL SERVICE]: Failed to send password reset email to ${to}`, { error: err.message });
+    }
   }
 };
 

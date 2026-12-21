@@ -207,14 +207,17 @@ export async function processFileWithBackend(file: File, config: UploadOptions):
   formData.append("targetFormat", targetFormat);
 
   if (config.options) {
-    if (config.options.width) formData.append("width", config.options.width.toString());
-    if (config.options.height) formData.append("height", config.options.height.toString());
-    if (config.options.quality !== undefined) formData.append("quality", Math.round(config.options.quality * 100).toString());
+    if (config.options.width) formData.set("width", config.options.width.toString());
+    if (config.options.height) formData.set("height", config.options.height.toString());
+    if (config.options.quality !== undefined) {
+      const q = config.options.quality <= 1 ? Math.round(config.options.quality * 100) : Math.round(config.options.quality);
+      formData.set("quality", Math.min(100, Math.max(1, q)).toString());
+    }
     if (config.options.crop) {
-      formData.append("left", Math.round(config.options.crop.x).toString());
-      formData.append("top", Math.round(config.options.crop.y).toString());
-      formData.append("width", Math.round(config.options.crop.width).toString());
-      formData.append("height", Math.round(config.options.crop.height).toString());
+      formData.set("left", Math.round(config.options.crop.x).toString());
+      formData.set("top", Math.round(config.options.crop.y).toString());
+      formData.set("width", Math.round(config.options.crop.width).toString());
+      formData.set("height", Math.round(config.options.crop.height).toString());
     }
   }
 

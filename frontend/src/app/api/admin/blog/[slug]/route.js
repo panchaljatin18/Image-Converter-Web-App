@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getBlogPostBySlug, saveBlogPost, deleteBlogPost } from "@/lib/blog";
+import { getBlogPostBySlug, saveBlogPost, deleteBlogPost, normalizeBlogSlug } from "@/lib/blog";
 import { verifyAdminAuth } from "@/lib/adminAuth";
 
 export async function GET(req, { params }) {
@@ -26,23 +26,30 @@ export async function PUT(req, { params }) {
   if (authError) return authError;
 
   try {
-    const { slug: oldSlug } = await params;
+    const { slug: rawOldSlug } = await params;
+    let oldSlug = rawOldSlug;
+    try {
+      oldSlug = decodeURIComponent(rawOldSlug);
+    } catch {
+      oldSlug = rawOldSlug;
+    }
+
     const data = await req.json();
     const { slug: newSlug, title, description, date, focusKeyword, relatedToolSlug, image, imageAlt, imageTitle, author, status, content, editorHtml, content_blocks } = data;
 
-    const targetSlug = (newSlug && newSlug.trim()) ? newSlug.trim() : oldSlug;
-
-    if (!title) {
+    if (!title || !String(title).trim()) {
       return NextResponse.json({ success: false, error: "Title is required." }, { status: 400 });
     }
+
+    const targetSlug = normalizeBlogSlug(newSlug, title) || normalizeBlogSlug(oldSlug, title);
 
     // If slug URL was changed by user during edit, delete old post entry & file
     if (oldSlug && targetSlug && oldSlug !== targetSlug) {
       await deleteBlogPost(oldSlug);
     }
 
-    await saveBlogPost(targetSlug, {
-      title,
+    const saved = await saveBlogPost(targetSlug, {
+      title: String(title).trim(),
       description: description || "",
       date: date || new Date().toISOString().split("T")[0],
       focusKeyword: focusKeyword || "",
@@ -57,7 +64,12 @@ export async function PUT(req, { params }) {
       content_blocks: content_blocks || null,
     });
 
-    return NextResponse.json({ success: true, message: "Blog post updated successfully.", slug: targetSlug });
+    return NextResponse.json({
+      success: true,
+      message: "Blog post updated successfully.",
+      slug: saved.slug,
+      status: saved.status,
+    });
   } catch (error) {
     console.error(`Error in PUT /api/admin/blog/[slug]:`, error);
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });

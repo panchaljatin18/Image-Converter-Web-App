@@ -1,61 +1,40 @@
 /**
  * utils/executeCommand.js
  *
- * Safe shell command execution helper using promisified exec.
- * Automatically sanitizes all arguments using platform-specific escaping
- * to prevent command injection completely.
+ * Safe command execution helper using promisified execFile (no shell).
+ * Arguments are passed as an array directly to the OS process spawner,
+ * preventing shell command injection and environment variable expansion.
  */
 
-const { exec } = require("child_process");
+const { execFile } = require("child_process");
 const { promisify } = require("util");
 const ToolError = require("../errors/ToolError");
 
-const execAsync = promisify(exec);
-const isWindows = process.platform === "win32";
+const execFileAsync = promisify(execFile);
 
 /**
- * Escapes an argument for safe shell execution.
- * Precludes command injection by wrapping arguments in double quotes (Windows)
- * or single quotes (Unix) and escaping internal quotes.
- */
-function escapeShellArg(arg) {
-  if (typeof arg !== "string") {
-    arg = String(arg);
-  }
-  if (isWindows) {
-    // Wrap in double quotes, escape existing double quotes by doubling them
-    return `"${arg.replace(/"/g, '""')}"`;
-  } else {
-    // Wrap in single quotes, escape existing single quotes
-    return `'${arg.replace(/'/g, "'\\''")}'`;
-  }
-}
-
-/**
- * Execute an external CLI command safely.
+ * Execute an external CLI command safely without invoking a shell.
  *
  * @param {string} command - Executable name or path
- * @param {string[]} args - Unescaped argument array
- * @param {object} [options] - Node exec options override
+ * @param {string[]} args - Argument array
+ * @param {object} [options] - Node execFile options override
  * @returns {Promise<{ stdout: string, stderr: string }>}
  */
 async function executeCommand(command, args = [], options = {}) {
-  const sanitizedArgs = args.map(escapeShellArg);
-  const commandToRun = command.includes(" ") && !command.startsWith('"') ? `"${command}"` : command;
-  const fullCommand = `${commandToRun} ${sanitizedArgs.join(" ")}`;
+  const stringArgs = args.map((arg) => (typeof arg === "string" ? arg : String(arg)));
 
   const defaultOptions = {
     maxBuffer: 1024 * 1024 * 100, // 100 MB buffer
     timeout: 5 * 60 * 1000,       // 5-minute timeout
+    windowsHide: true,
     ...options,
   };
 
   try {
-    const { stdout, stderr } = await execAsync(fullCommand, defaultOptions);
+    const { stdout, stderr } = await execFileAsync(command, stringArgs, defaultOptions);
     return { stdout: stdout || "", stderr: stderr || "" };
   } catch (err) {
     const message = err.message || "";
-    // Detect binary not found errors cross-platform
     const isNotFound =
       err.code === "ENOENT" ||
       message.includes("not recognized") ||
@@ -79,13 +58,12 @@ async function executeCommand(command, args = [], options = {}) {
  * Run a command with version args to check if the tool exists.
  */
 async function checkToolAvailable(command, versionArgs = ["--version"]) {
-  const sanitizedArgs = versionArgs.map(escapeShellArg);
-  const commandToRun = command.includes(" ") && !command.startsWith('"') ? `"${command}"` : command;
-  const fullCommand = `${commandToRun} ${sanitizedArgs.join(" ")}`;
+  const stringArgs = versionArgs.map((arg) => (typeof arg === "string" ? arg : String(arg)));
   try {
-    const { stdout, stderr } = await execAsync(fullCommand, {
+    const { stdout, stderr } = await execFileAsync(command, stringArgs, {
       timeout: 10000,
       maxBuffer: 1024 * 1024,
+      windowsHide: true,
     });
     const version = (stdout || stderr || "").split("\n")[0].trim();
     return { available: true, version };

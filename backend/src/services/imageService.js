@@ -28,6 +28,19 @@ const GRAVITY_MAP = {
   "bottom-right": "SouthEast",
 };
 
+/**
+ * Validate a CSS/ImageMagick color value (hex, rgb/rgba, or simple alpha name)
+ * to prevent ImageMagick argument/file injection.
+ */
+function sanitizeColor(value, fallback = "#ffffff") {
+  if (typeof value !== "string") return fallback;
+  const trimmed = value.trim();
+  if (/^#[0-9a-fA-F]{3,8}$/.test(trimmed)) return trimmed;
+  if (/^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(\s*,\s*(0|1|0?\.\d+))?\s*\)$/.test(trimmed)) return trimmed;
+  if (/^[a-zA-Z]{3,20}$/.test(trimmed)) return trimmed;
+  return fallback;
+}
+
 const imageService = {
   /**
    * Convert image to a target format.
@@ -41,7 +54,8 @@ const imageService = {
 
     const args = [];
     if (bgColor && (ext === "jpg" || ext === "jpeg")) {
-      args.push(inputPath, "-background", bgColor, "-flatten", "-quality", String(q), fullPath);
+      const safeBg = sanitizeColor(bgColor, "#ffffff");
+      args.push(inputPath, "-background", safeBg, "-flatten", "-quality", String(q), fullPath);
     } else {
       args.push(inputPath, "-quality", String(q), fullPath);
     }
@@ -133,7 +147,8 @@ const imageService = {
       } else if (mode === "fit") {
         // Fit inside WxH with optional background padding to maintain exact canvas size
         if (bgColor && bgColor !== "none" && bgColor !== "transparent") {
-          args.push("-resize", `${w}x${h}`, "-background", bgColor, "-gravity", "Center", "-extent", `${w}x${h}`);
+          const safeBg = sanitizeColor(bgColor, "#ffffff");
+          args.push("-resize", `${w}x${h}`, "-background", safeBg, "-gravity", "Center", "-extent", `${w}x${h}`);
         } else {
           args.push("-resize", `${w}x${h}`);
         }
@@ -211,7 +226,8 @@ const imageService = {
     const { filename, fullPath } = buildOutputPath(DOWNLOADS_DIR, originalName, ext);
     const t0 = Date.now();
 
-    const args = [inputPath, "-background", background, "-rotate", String(angle), fullPath];
+    const safeBg = sanitizeColor(background, "#ffffff");
+    const args = [inputPath, "-background", safeBg, "-rotate", String(angle), fullPath];
     await executeCommand(TOOLS.IMAGEMAGICK, args);
 
     if (!fs.existsSync(fullPath)) {
@@ -232,17 +248,20 @@ const imageService = {
     const { filename, fullPath } = buildOutputPath(DOWNLOADS_DIR, originalName, ext);
     const t0 = Date.now();
 
-    const fontSize = parseInt(opts.fontSize, 10) || 36;
-    const colour   = opts.colour || "rgba(255,255,255,0.5)";
+    const rawFontSize = parseInt(opts.fontSize, 10);
+    const fontSize = isNaN(rawFontSize) ? 36 : Math.min(500, Math.max(6, rawFontSize));
+    const colour   = sanitizeColor(opts.colour, "rgba(255,255,255,0.5)");
     const position = opts.position || "center";
     const gravity  = GRAVITY_MAP[position] || "Center";
+    // Prevent ImageMagick @filename expansion in -annotate
+    const safeText = String(text || "Watermark").replace(/^@/, "\\@");
 
     const args = [
       inputPath,
       "-gravity", gravity,
       "-pointsize", String(fontSize),
       "-fill", colour,
-      "-annotate", "0", text,
+      "-annotate", "0", safeText,
       fullPath
     ];
 

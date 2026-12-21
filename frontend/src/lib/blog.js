@@ -518,14 +518,34 @@ export async function getBlogPosts(includeDrafts = false) {
   return posts;
 }
 
+export function normalizeBlogSlug(rawSlug, fallbackTitle = "") {
+  const source = String(rawSlug || fallbackTitle || "").trim();
+  return source
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 /**
  * Reads a single post by slug exclusively from MongoDB.
  */
 export async function getBlogPostBySlug(slug) {
+  let decodedSlug = slug;
+  try {
+    decodedSlug = decodeURIComponent(slug);
+  } catch {
+    decodedSlug = slug;
+  }
+  const normalized = normalizeBlogSlug(decodedSlug);
+  const candidates = Array.from(new Set([slug, decodedSlug, normalized].filter(Boolean)));
+
   try {
     await dbConnect();
 
-    const post = await BlogPost.findOne({ slug });
+    const post = await BlogPost.findOne({ slug: { $in: candidates } });
     if (post) {
       let loadedBlocks = null;
       if (post.content_blocks && (post.content_blocks.blocks || Array.isArray(post.content_blocks))) {
@@ -660,6 +680,9 @@ export async function saveBlogPost(slug, {
   editorHtml,
   content_blocks
 }) {
+  const cleanSlug = normalizeBlogSlug(slug, title) || `post-${Date.now()}`;
+  const cleanStatus = String(status || "Draft").toLowerCase() === "published" ? "Published" : "Draft";
+
   // Normalize content_blocks to ensure single source of truth: { version: 1, blocks: [...] }
   let structuredBlocks = null;
   if (content_blocks) {
@@ -681,10 +704,11 @@ export async function saveBlogPost(slug, {
   try {
     await dbConnect();
     await BlogPost.findOneAndUpdate(
-      { slug },
+      { slug: cleanSlug },
       {
+        slug: cleanSlug,
         title,
-        description,
+        description: description || "",
         date,
         focusKeyword,
         relatedToolSlug,
@@ -692,13 +716,13 @@ export async function saveBlogPost(slug, {
         imageAlt,
         imageTitle,
         author,
-        status,
+        status: cleanStatus,
         content: finalContent,
         htmlContent: finalHtmlContent,
         editorHtml: editorHtml || "",
         content_blocks: structuredBlocks,
       },
-      { upsert: true, new: true }
+      { upsert: true, new: true, setDefaultsOnInsert: true }
     );
   } catch (e) {
     console.error("Error saving blog post to DB:", e);
@@ -708,11 +732,14 @@ export async function saveBlogPost(slug, {
   // 2. Revalidate Next.js static & server caches
   try {
     revalidatePath("/blog");
-    revalidatePath(`/blog/${slug}`);
+    revalidatePath(`/blog/${cleanSlug}`);
+    revalidatePath("/admin/blog");
     revalidatePath("/sitemap.xml");
   } catch (rErr) {
     // Ignore revalidation error outside request context
   }
+
+  return { slug: cleanSlug, status: cleanStatus };
 }
 
 /**
