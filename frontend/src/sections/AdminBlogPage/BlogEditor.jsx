@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
+import { blocksToHtml } from "@/components/BlockEditor/utils/serializer";
 
 const BlockEditorContainer = dynamic(() => import("@/components/BlockEditor/BlockEditorContainer"), {
   ssr: false,
@@ -1936,9 +1937,34 @@ export default function BlogEditor({ initialSlug = null }) {
   const activeSlugRef = useRef(initialSlug || "");
   const autoSaveTimeoutRef = useRef(null);
 
+  const sanitizeSlugValue = (val) =>
+    String(val || "")
+      .replace(/^\/?blog\/+/i, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .trim()
+      .replace(/\s+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "");
+
   // Server save operation (handles manual Draft/Publish clicks & background auto-saves)
   const savePostToServer = async (targetStatus = "Draft", isAutoSave = false) => {
-    if (!title || !title.trim()) return;
+    if (loading || !title || !title.trim()) return;
+
+    const liveBlocks = Array.isArray(currentBlocksRef.current)
+      ? currentBlocksRef.current
+      : (Array.isArray(initialBlocks?.blocks) ? initialBlocks.blocks : []);
+
+    const hasNonEmptyBlocks = liveBlocks.some((b) => {
+      if (!b) return false;
+      const text = (b.content ?? b.attributes?.content ?? b.attributes?.html ?? b.attributes?.code ?? "").toString().trim();
+      return text.length > 0 || b.type === "image" || b.type === "gallery" || b.type === "table" || b.type === "embed" || b.type === "columns";
+    });
+
+    // Never allow background auto-save to overwrite existing post blocks with an empty state
+    if (isAutoSave && !hasNonEmptyBlocks && initialBlocks?.blocks?.length > 0) {
+      return;
+    }
 
     if (!isAutoSave) {
       setSaving(true);
@@ -1946,17 +1972,26 @@ export default function BlogEditor({ initialSlug = null }) {
       setSuccessMsg("");
     }
 
-    let finalContent = markdownContent;
-    if (editorMode === "visual" && editorRef.current) {
-      finalContent = htmlToMarkdown(editorRef.current.innerHTML);
-    }
+    const structuredBlocks = {
+      version: 1,
+      blocks: liveBlocks.map((b) => ({
+        id: b.id,
+        type: b.type === "custom-html" ? "html" : b.type,
+        attrs: b.attrs || b.attributes || {},
+        content: b.content !== undefined ? b.content : (b.attributes?.content || b.attributes?.html || b.attributes?.code || ""),
+        children: b.children || [],
+      })),
+    };
 
-    const currentSlug = slug || title.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
-    const slugToUse = activeSlugRef.current || currentSlug;
+    const serializedHtml = blocksToHtml(structuredBlocks.blocks, { includeDelimiters: true });
+    const finalContent = serializedHtml || markdownContent || "";
+
+    const currentSlug = sanitizeSlugValue(slug) || sanitizeSlugValue(title) || `post-${Date.now()}`;
+    const slugToUse = activeSlugRef.current ? sanitizeSlugValue(activeSlugRef.current) : "";
 
     const payload = {
       slug: currentSlug,
-      title,
+      title: title.trim(),
       description: description || "",
       date: date || new Date().toISOString().split("T")[0],
       focusKeyword: focusKeyword || "",
@@ -1967,11 +2002,13 @@ export default function BlogEditor({ initialSlug = null }) {
       imageTitle: imageTitle || "",
       author: author || "Convert Galaxy Team",
       status: targetStatus,
-      content: finalContent || "",
+      content: finalContent,
+      editorHtml: finalContent,
+      content_blocks: structuredBlocks,
     };
 
     try {
-      const url = slugToUse ? `/api/admin/blog/${slugToUse}` : "/api/admin/blog";
+      const url = slugToUse ? `/api/admin/blog/${encodeURIComponent(slugToUse)}` : "/api/admin/blog";
       const method = slugToUse ? "PUT" : "POST";
 
       const res = await fetch(url, {
@@ -1984,6 +2021,7 @@ export default function BlogEditor({ initialSlug = null }) {
       if (resData.success) {
         const nextSlug = resData.slug || currentSlug;
         activeSlugRef.current = nextSlug;
+        if (!slug) setSlug(nextSlug);
 
         if (typeof window !== "undefined") {
           window.localStorage.removeItem(DRAFT_KEY);
@@ -2019,31 +2057,31 @@ export default function BlogEditor({ initialSlug = null }) {
     }
   };
 
+  const scheduleAutoSave = React.useCallback(() => {
+    if (loading || !title || title.trim().length < 3) return;
+    if (autoSaveTimeoutRef.current) {
+      clearTimeout(autoSaveTimeoutRef.current);
+    }
+    autoSaveTimeoutRef.current = setTimeout(() => {
+      const currentStatus = status === "Published" ? "Published" : "Draft";
+      savePostToServer(currentStatus, true);
+    }, 4000);
+  }, [loading, title, status]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const handleSave = (e) => {
     if (e) e.preventDefault();
     savePostToServer(status || "Published", false);
   };
 
-  // Background Auto-Save to Server as Draft (triggers 4s after typing stops)
+  // Background Auto-Save to Server (triggers 4s after typing stops)
   useEffect(() => {
-    if (!title || title.trim().length < 3) return;
-
-    if (autoSaveTimeoutRef.current) {
-      clearTimeout(autoSaveTimeoutRef.current);
-    }
-
-    autoSaveTimeoutRef.current = setTimeout(() => {
-      // Auto-save always preserves or sets "Draft" status (NEVER auto-publishes)
-      const currentStatus = status === "Published" ? "Published" : "Draft";
-      savePostToServer(currentStatus, true);
-    }, 4000);
-
+    scheduleAutoSave();
     return () => {
       if (autoSaveTimeoutRef.current) {
         clearTimeout(autoSaveTimeoutRef.current);
       }
     };
-  }, [title, slug, description, focusKeyword, coverImage, imageAlt, date, author, status, markdownContent, htmlContent]);
+  }, [title, slug, description, focusKeyword, coverImage, imageAlt, date, author, status, scheduleAutoSave]);
 
   // Delete operation
   const handleDelete = async () => {
@@ -2252,6 +2290,7 @@ export default function BlogEditor({ initialSlug = null }) {
         onBlocksChange={(updatedBlocks) => {
           currentBlocksRef.current = updatedBlocks;
           saveDraftToLocalStorage({ content_blocks: { version: 1, blocks: updatedBlocks } });
+          scheduleAutoSave();
         }}
         saving={saving}
         postTitle={title}

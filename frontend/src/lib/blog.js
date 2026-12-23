@@ -701,10 +701,33 @@ export async function saveBlogPost(slug, {
   const finalContent = delimitedContent || sanitizeAndBalanceDivs(content || "");
   const finalHtmlContent = publicHtml || markdownToHtml(finalContent);
 
-  // 1. Save/update directly in MongoDB
+  const hasNewContent =
+    Boolean(finalContent && finalContent.trim()) ||
+    structuredBlocks.blocks.some((b) => {
+      const text = (b?.content ?? b?.attrs?.content ?? b?.attrs?.html ?? b?.attrs?.code ?? "").toString().trim();
+      return text.length > 0 || b?.type === "image" || b?.type === "gallery" || b?.type === "table" || b?.type === "embed" || b?.type === "columns";
+    });
+
+  // 1. Save/update directly in MongoDB with durable write concern and anti-wipe guard
   try {
     await dbConnect();
-    await BlogPost.findOneAndUpdate(
+
+    let safeContent = finalContent;
+    let safeHtmlContent = finalHtmlContent;
+    let safeBlocks = structuredBlocks;
+
+    if (!hasNewContent) {
+      const existing = await BlogPost.findOne({ slug: cleanSlug })
+        .select("content htmlContent content_blocks")
+        .lean();
+      if (existing && (existing.content?.trim() || existing.content_blocks?.blocks?.length > 0)) {
+        safeContent = existing.content || "";
+        safeHtmlContent = existing.htmlContent || "";
+        safeBlocks = existing.content_blocks || structuredBlocks;
+      }
+    }
+
+    const updated = await BlogPost.findOneAndUpdate(
       { slug: cleanSlug },
       {
         slug: cleanSlug,
@@ -718,13 +741,17 @@ export async function saveBlogPost(slug, {
         imageTitle,
         author,
         status: cleanStatus,
-        content: finalContent,
-        htmlContent: finalHtmlContent,
-        editorHtml: editorHtml || "",
-        content_blocks: structuredBlocks,
+        content: safeContent,
+        htmlContent: safeHtmlContent,
+        editorHtml: editorHtml || safeHtmlContent || "",
+        content_blocks: safeBlocks,
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, new: true, setDefaultsOnInsert: true, writeConcern: { w: "majority", j: true } }
     );
+
+    if (!updated) {
+      throw new Error("MongoDB did not confirm blog post persistence.");
+    }
   } catch (e) {
     console.error("Error saving blog post to DB:", e);
     throw e;
