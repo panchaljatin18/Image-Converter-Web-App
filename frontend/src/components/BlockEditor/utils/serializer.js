@@ -455,6 +455,21 @@ export function parseLegacyHtmlToBlocks(rawHtml = "") {
         return;
       }
 
+      // Simple <div> with only inline text/formatting (e.g. from clipboard paste) -> Paragraph block
+      if (tagName === "div") {
+        const hasClassOrId = Boolean(node.getAttribute("class") || node.getAttribute("id"));
+        const hasComplexChild = Boolean(
+          node.querySelector("script, style, iframe, form, input, button, svg, video, audio, table, ul, ol, blockquote, pre, h1, h2, h3, h4, h5, h6, div, section, article, figure")
+        );
+        if (!hasClassOrId && !hasComplexChild) {
+          const text = node.innerHTML.trim();
+          if (text) {
+            blocks.push(createBlock("paragraph", { content: text }));
+          }
+          return;
+        }
+      }
+
       // For any complex custom HTML, widgets, scripts, styles, forms, preserve as HTML block
       const outer = node.outerHTML || node.innerHTML || "";
       if (outer.trim()) {
@@ -557,8 +572,19 @@ export function parseLegacyHtmlToBlocks(rawHtml = "") {
           foot: [],
         })
       );
+    } else if (tagName === "div") {
+      const attrsStr = match[2] || "";
+      const hasClassOrId = /\b(class|id)\s*=/i.test(attrsStr);
+      const hasComplexChild = /<(script|style|iframe|form|input|button|svg|video|audio|table|ul|ol|blockquote|pre|h[1-6]|div|section|article|figure)\b/i.test(innerContent);
+      if (!hasClassOrId && !hasComplexChild) {
+        if (innerContent) {
+          blocks.push(createBlock("paragraph", { content: innerContent }));
+        }
+      } else {
+        blocks.push(createBlock("html", { html: fullMatch.trim(), content: fullMatch.trim() }));
+      }
     } else {
-      // Complex tags: div, section, etc. preserved as HTML block
+      // Complex tags: section, etc. preserved as HTML block
       blocks.push(createBlock("html", { html: fullMatch.trim(), content: fullMatch.trim() }));
     }
   }
